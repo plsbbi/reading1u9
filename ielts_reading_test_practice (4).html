@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ms Lê Hằng English - IELTS Reading Interactive Mock Test</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-pink: #FF8DA1;
+            --primary-purple: #8854C0;
+            --primary-yellow: #FDCB6E;
+            --primary-teal: #00C9A7;
+            --bg-correct: #00D26A;
+            --bg-wrong: #FF4757;
+            --text-dark: #2D3436;
+            --pastel-highlight: #FFD1DC;
+            --card-shadow: 0 8px 0 #E0E0E0;
+            --btn-shadow-pink: 0 5px 0 #D65A71;
+            --btn-shadow-teal: 0 5px 0 #00997F;
+            --btn-shadow-yellow: 0 5px 0 #D9AE4E;
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: 'Quicksand', sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #A2D9CE; /* Khóa chuẩn tông màu nền Mint Green rực rỡ từ image_6f9ac0.jpg */
+            color: var(--text-dark);
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            position: relative;
+        }
+
+        #header-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 30px;
+            background: white;
+            border-bottom: 4px solid var(--primary-pink);
+            z-index: 10;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .brand-container {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .brand-title {
+            color: var(--primary-purple);
+            font-weight: bold;
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .brand-subtitle {
+            font-size: 11px;
+            color: #7f8c8d;
+            margin-top: 1px;
+        }
+
+        .tab-pills-container {
+            display: flex;
+            gap: 8px;
+        }
+
+        .tab-pill-btn {
+            background-color: #EAEDED;
+            color: #2C3E50;
+            font-weight: bold;
+            padding: 10px 18px;
+            border-radius: 24px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 13.5px;
+        }
+
+        .tab-pill-btn:hover {
+            background-color: #D5DBDB;
+        }
+
+        .tab-pill-btn.active {
+            background-color: #7D3C98; /* Màu tím đậm từ tab active của image_6f9ac0.jpg */
+            color: white;
+        }
+
+        .header-controls-right {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .timer-toggle-action {
+            background-color: #F39C12;
+            color: white;
+            font-weight: bold;
+            padding: 10px 20px;
+            border-radius: 24px;
+            border: none;
+            cursor: pointer;
+            font-size: 13.5px;
+            box-shadow: 0 4px 0 #B9770E;
+            transition: all 0.1s;
+        }
+
+        .timer-toggle-action:active {
+            transform: translateY(3px);
+            box-shadow: 0 1px 0 #B9770E;
+        }
+
+        .timer-display-pill {
+            background-color: #1C2833;
+            color: white;
+            font-weight: bold;
+            padding: 10px 18px;
+            border-radius: 24px;
+            font-size: 15px;
+            min-width: 75px;
+            text-align: center;
+        }
+
+        .submit-system-action {
+            background-color: #1ABC9C;
+            color: white;
+            font-weight: bold;
+            padding: 10px 22px;
+            border-radius: 24px;
+            border: none;
+            cursor: pointer;
+            font-size: 13.5px;
+            box-shadow: 0 4px 0 #117864;
+            transition: all 0.1s;
+        }
+
+        .submit-system-action:active {
+            transform: translateY(3px);
+            box-shadow: 0 1px 0 #117864;
+        }
+
+        .workspace-body {
+            display: flex;
+            flex: 1;
+            padding: 20px;
+            gap: 20px;
+            overflow: hidden;
+        }
+
+        .left-pane, .right-pane {
+            width: 50%;
+            height: 100%;
+            overflow-y: auto;
+            display: none; /* Khống chế ẩn/hiện độc lập theo từng bài tập */
+            flex-direction: column;
+            gap: 20px;
+            padding-right: 8px;
+        }
+
+        .left-pane.active, .right-pane.active {
+            display: flex;
+        }
+
+        /* Custom scrollbar matching design */
+        .left-pane::-webkit-scrollbar, .right-pane::-webkit-scrollbar {
+            width: 8px;
+        }
+        .left-pane::-webkit-scrollbar-thumb, .right-pane::-webkit-scrollbar-thumb {
+            background: rgba(136, 84, 192, 0.2);
+            border-radius: 4px;
+        }
+        .left-pane::-webkit-scrollbar-thumb:hover, .right-pane::-webkit-scrollbar-thumb:hover {
+            background: rgba(136, 84, 192, 0.4);
+        }
+
+        .white-rounded-card {
+            background: white;
+            border-radius: 24px;
+            padding: 24px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+            border: 3px solid #E5E7EB;
+            position: relative;
+        }
+
+        .passage-main-title {
+            color: #8854C0;
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .passage-body-text {
+            font-size: 16px;
+            line-height: 1.8;
+            color: #2D3436;
+            text-align: justify;
+        }
+
+        /* Highlight selection pink */
+        .passage-body-text::selection {
+            background-color: var(--pastel-highlight);
+            color: #000;
+        }
+
+        .sub-passage-nav {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 14px;
+            overflow-x: auto;
+            padding-bottom: 4px;
+        }
+
+        .sub-pill-btn {
+            background-color: #F2F4F4;
+            color: #5D6D7E;
+            font-weight: bold;
+            padding: 6px 12px;
+            border-radius: 16px;
+            border: 1px solid #D5DBDB;
+            cursor: pointer;
+            font-size: 12px;
+            white-space: nowrap;
+            transition: all 0.2s;
+        }
+
+        .sub-pill-btn.active {
+            background-color: #1ABC9C;
+            color: white;
+            border-color: #1ABC9C;
+        }
+
+        .blank-interactive-box {
+            display: inline-block;
+            border: 2px dashed #E67E22;
+            background-color: #FEF9E7;
+            color: #E67E22;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 8px;
+            margin: 0 4px;
+            transition: all 0.3s ease;
+        }
+
+        .blank-interactive-box.filled-correct {
+            border: 2px solid #27AE60;
+            background-color: #D4EFDF;
+            color: #196F3D;
+        }
+
+        .blank-interactive-box.filled-wrong {
+            border: 2px solid #E74C3C;
+            background-color: #FADBD8;
+            color: #78281F;
+        }
+
+        .translation-toggle-btn {
+            background-color: white;
+            border: 1.5px solid #BDC3C7;
+            border-radius: 14px;
+            padding: 6px 14px;
+            font-size: 13px;
+            font-weight: bold;
+            color: #555;
+            cursor: pointer;
+            margin-top: 14px;
+            display: inline-block;
+            transition: all 0.2s;
+        }
+
+        .translation-toggle-btn:hover {
+            border-color: var(--primary-pink);
+            color: var(--primary-pink);
+        }
+
+        .translation-content-box {
+            display: none;
+            margin-top: 14px;
+            padding: 16px;
+            background: #fffef4;
+            border-left: 5px solid var(--primary-yellow);
+            border-radius: 12px;
+            font-style: italic;
+            color: #444;
+            font-size: 15px;
+            line-height: 1.7;
+        }
+
+        .question-meta-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+
+        .source-exercise-badge {
+            background-color: #EAEDED;
+            color: #5D6D7E;
+            font-weight: bold;
+            font-size: 11px;
+            padding: 4px 10px;
+            border-radius: 10px;
+        }
+
+        .question-number-title {
+            font-weight: bold;
+            color: #2C3E50;
+            font-size: 15px;
+        }
+
+        .options-list-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .option-item-button {
+            background: white;
+            border: 2px solid #E5E7EB;
+            border-radius: 16px;
+            padding: 14px 20px;
+            text-align: left;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            color: #2D3436;
+            transition: all 0.15s ease;
+        }
+
+        .option-item-button:hover {
+            border-color: var(--primary-pink);
+            background-color: #FFF9FA;
+        }
+
+        /* Selected response color schemes matching image_6f9ac0.jpg */
+        .option-item-button.correct-choice {
+            background-color: #D4EFDF !important;
+            border-color: #27AE60 !important;
+            color: #196F3D !important;
+        }
+
+        .option-item-button.wrong-choice {
+            background-color: #FADBD8 !important;
+            border-color: #E74C3C !important;
+            color: #78281F !important;
+        }
+
+        .detail-explanation-box {
+            display: none;
+            margin-top: 15px;
+            padding: 16px;
+            background-color: #FEF9E7; /* Chuẩn tông vàng nhạt từ image_6f9ac0.jpg */
+            border: 1px solid #FADBD8;
+            border-left: 5px solid #F39C12; /* Viền trái màu cam đất đặc trưng */
+            border-radius: 12px;
+            font-size: 14.5px;
+            line-height: 1.6;
+            color: #5D4037;
+        }
+
+        .exp-row-item {
+            margin-bottom: 8px;
+        }
+        .exp-row-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .exp-bullet-tag {
+            font-weight: bold;
+            color: #D35400;
+        }
+
+        .evidence-locator-trigger {
+            background-color: white;
+            border: 1.5px solid var(--primary-pink);
+            color: var(--primary-pink);
+            font-weight: bold;
+            font-size: 12.5px;
+            padding: 6px 14px;
+            border-radius: 10px;
+            cursor: pointer;
+            margin-top: 8px;
+            display: inline-block;
+            transition: all 0.2s;
+        }
+
+        .evidence-locator-trigger:hover {
+            background-color: var(--primary-pink);
+            color: white;
+        }
+
+        #confetti-canvas {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 99;
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="confetti-canvas"></canvas>
+
+    <div id="header-bar">
+        <div class="brand-container">
+            <h1 class="brand-title">Ms Lê Hằng English <span style="font-size: 16px;">🎯</span></h1>
+            <p class="brand-subtitle">Hệ thống học tập cô lập dữ liệu tương tác độc lập</p>
+        </div>
+
+        <div class="tab-pills-container">
+            <button class="tab-pill-btn active" id="tab-pill-16" onclick="switchMainExercise(16)">Exercise 16</button>
+            <button class="tab-pill-btn" id="tab-pill-18" onclick="switchMainExercise(18)">Exercise 18</button>
+            <button class="tab-pill-btn" id="tab-pill-19" onclick="switchMainExercise(19)">Exercise 19</button>
+            <button class="tab-pill-btn" id="tab-pill-20" onclick="switchMainExercise(20)">Exercise 20</button>
+            <button class="tab-pill-btn" id="tab-pill-21" onclick="switchMainExercise(21)">Exercise 21</button>
+        </div>
+
+        <div class="header-controls-right">
+            <button class="timer-toggle-action" id="timer-btn" onclick="toggleTimerRunningState()">BẮT ĐẦU TÍNH GIỜ</button>
+            <div class="timer-display-pill" id="timer-clock">25:00</div>
+            <button class="submit-system-action" onclick="submitEntireAssessment()">NỘP BÀI HỆ THỐNG 🚀</button>
+        </div>
+    </div>
+
+    <div class="workspace-body">
+
+        <!-- ============================== WORKSPACE EXERCISE 16 ============================== -->
+        <div class="left-pane active" id="left-ex-16">
+            <div class="white-rounded-card" id="card-ex16-p1">
+                <h2 class="passage-main-title">⚫ Local Garbage Collectors</h2>
+                <div class="passage-body-text">
+                    A local garbage collector is an important community <span class="blank-interactive-box" id="box-16-1">[(1) ?]</span>. They work to clean up our neighborhoods and pick up waste that could harm our <span class="blank-interactive-box" id="box-16-2">[(2) ?]</span>. You can often see garbage collectors drive large trucks and stop at each house or building to pick up the trash. They use special equipment to lift and empty the garbage cans into the truck.
+                    <br><br>
+                    After <span class="blank-interactive-box" id="box-16-3">[(3) ?]</span> waste from homes and businesses, they take it to a landfill or recycling center, where the garbage is properly treated. At the landfill, the garbage is buried in the <span class="blank-interactive-box" id="box-16-4">[(4) ?]</span> so that it doesn’t smell or attract pests. At the recycling center, the garbage is processed so that it can be reused to make new <span class="blank-interactive-box" id="box-16-5">[(5) ?]</span>. This helps <span class="blank-interactive-box" id="box-16-6">[(6) ?]</span> the amount of waste that goes into landfills and helps preserve natural resources.
+                    <br><br>
+                    Without a doubt, being a garbage collector can be <span class="blank-interactive-box" id="box-16-7">[(7) ?]</span> demanding work. They have to lift heavy garbage cans and work outside in all kinds of weather. Their work plays a crucial role in <span class="blank-interactive-box" id="box-16-8">[(8) ?]</span> the natural beauty of the community.
+                </div>
+                <button class="translation-toggle-btn" onclick="toggleTranslation('trans-16-1')">✨ Mở dịch đoạn này</button>
+                <div class="translation-content-box" id="trans-16-1">
+                    Một người thu gom rác tại địa phương là một người giúp đỡ cộng đồng quan trọng. Họ làm việc để dọn dẹp các khu dân cư của chúng ta và thu gom rác thải có thể gây hại cho môi trường. Bạn thường có thể thấy những người thu gom rác lái những chiếc xe tải lớn và dừng lại ở mỗi ngôi nhà hoặc tòa nhà để lấy rác. Họ sử dụng thiết bị đặc biệt để nâng và đổ các thùng rác vào xe tải.
+                    <br><br> Sau khi thu gom rác thải từ các hộ gia đình và doanh nghiệp, họ mang rác đến bãi chôn lấp hoặc trung tâm tái chế, nơi rác thải được xử lý đúng cách. Tại bãi chôn lấp, rác được chôn dưới lòng đất để không bốc mùi hay thu hút sâu bệnh. Tại trung tâm tái chế, rác được xử lý để có thể tái sử dụng để sản xuất các sản phẩm mới. Điều này giúp giảm thiểu lượng chất thải đổ vào các bãi chôn lấp và giúp bảo tồn tài nguyên thiên nhiên.
+                    <br><br> Không còn nghi ngờ gì nữa, làm người thu gom rác có thể là một công việc đòi hỏi nhiều sức lực thể chất. Họ phải nâng những chiếc thùng rác nặng nề và làm việc ngoài trời trong mọi loại thời tiết. Công việc của họ đóng một vai trò quan trọng trong việc bảo tồn vẻ đẹp tự nhiên của cộng đồng.
+                </div>
+            </div>
+        </div>
+        <div class="right-pane active" id="right-ex-16"></div>
+
+
+        <!-- ============================== WORKSPACE EXERCISE 18 ============================== -->
+        <div class="left-pane" id="left-ex-18">
+            <div class="sub-passage-nav">
+                <button class="sub-pill-btn active" id="sub-pill-18-1" onclick="switchSubPassage(18, 1)">⚫ Local Community Event</button>
+                <button class="sub-pill-btn" id="sub-pill-18-2" onclick="switchSubPassage(18, 2)">⚫ Community Tree Planting Day</button>
+            </div>
+
+            <!-- Passage 18-1 -->
+            <div class="white-rounded-card" id="card-ex18-p1">
+                <h2 class="passage-main-title">⚫ Notice 1: Local Community Event</h2>
+                <div class="passage-body-text">
+                    Dear Everyone,
+                    <br>We're thrilled to announce <span class="blank-interactive-box" id="box-18-1">[(1) ?]</span> special event for our local community! On October 15th, we will be hosting a community potluck dinner at the Community Center. This event will feature a variety of fun activities including games, music, and a shared meal. It's a wonderful <span class="blank-interactive-box" id="box-18-2">[(2) ?]</span> to connect with your neighbors and <span class="blank-interactive-box" id="box-18-3">[(3) ?]</span> new friends.
+                    <br>We hope to see everyone there! Don't forget to bring your favorite dish to share and enjoy the evening <span class="blank-interactive-box" id="box-18-4">[(4) ?]</span> friends and family!
+                    <br>Best regards, Event Organizers
+                </div>
+                <button class="translation-toggle-btn" onclick="toggleTranslation('trans-18-1')">✨ Mở dịch đoạn này</button>
+                <div class="translation-content-box" id="trans-18-1">
+                    Chào mọi người,
+                    <br>Chúng tôi vô cùng vui mừng được thông báo về một sự kiện đặc biệt dành cho cộng đồng địa phương của chúng ta! Vào ngày 15 tháng 10, chúng tôi sẽ tổ chức một bữa tối góp cỗ cộng đồng tại Trung tâm Cộng đồng. Sự kiện này sẽ có nhiều hoạt động vui nhộn bao gồm các trò chơi, âm nhạc và một bữa ăn chung. Đây là một cơ hội tuyệt vời để kết nối với những người hàng xóm của bạn và kết bạn mới.
+                    <br>Chúng tôi hy vọng sẽ được nhìn thấy tất cả mọi người ở đó! Đừng quên mang theo món ăn yêu thích của bạn để chia sẻ và tận hưởng buổi tối cùng bạn bè và gia đình!
+                    <br>Trân trọng, Ban Tổ chức Sự kiện
+                </div>
+            </div>
+
+            <!-- Passage 18-2 -->
+            <div class="white-rounded-card" id="card-ex18-p2" style="display: none;">
+                <h2 class="passage-main-title">⚫ Notice 2: Community Tree Planting Day</h2>
+                <div class="passage-body-text">
+                    Dear Community Members,
+                    <br>We are excited to invite you to our Community Tree Planting Day <span class="blank-interactive-box" id="box-18-2-1">[(1) ?]</span> November 15th at Greenview Park. The event aims to make our <span class="blank-interactive-box" id="box-18-2-2">[(2) ?]</span> park greener and more beautiful for everyone to enjoy. We will be providing all <span class="blank-interactive-box" id="box-18-2-3">[(3) ?]</span> tools and saplings, so just bring yourselves, comfortable clothes, and a willingness to help!
+                    <br>The planting will start at 9 AM and finish around 1 PM. Volunteers will also be treated to a light lunch and refreshments. This is <span class="blank-interactive-box" id="box-18-2-4">[(4) ?]</span> fantastic opportunity to contribute to our environment and meet fellow nature enthusiasts.
+                    <br>We look forward to seeing you there!
+                    <br>Best wishes, Event Coordinators
+                </div>
+                <button class="translation-toggle-btn" onclick="toggleTranslation('trans-18-2')">✨ Mở dịch đoạn này</button>
+                <div class="translation-content-box" id="trans-18-2">
+                    Kính gửi các Thành viên Cộng đồng,
+                    <br>Chúng tôi rất vui mừng được mời bạn tham gia Ngày trồng cây cộng đồng của chúng tôi vào ngày 15 tháng 11 tại Công viên Greenview. Sự kiện này nhằm mục đích làm cho công viên địa phương của chúng ta xanh hơn và đẹp hơn cho mọi người cùng thưởng thức. Chúng tôi sẽ cung cấp tất cả các công cụ và cây non cần thiết, vì vậy bạn chỉ cần mang theo bản thân, quần áo thoải mái và sự sẵn lòng giúp đỡ!
+                    <br>Việc trồng cây sẽ bắt đầu lúc 9 giờ sáng và kết thúc vào khoảng 1 giờ chiều. Các tình nguyện viên cũng sẽ được thưởng thức bữa trưa nhẹ và đồ giải khát. Đây là một cơ hội tuyệt vời để đóng góp cho môi trường của chúng ta và gặp gỡ những người cùng đam mê thiên nhiên.
+                    <br>Thân ái, Điều phối viên Sự kiện
+                </div>
+            </div>
+        </div>
+        <div class="right-pane" id="right-ex-18"></div>
+
+
+        <!-- ============================== WORKSPACE EXERCISE 19 ============================== -->
+        <div class="left-pane" id="left-ex-19">
+            <div class="sub-passage-nav">
+                <button class="sub-pill-btn active" id="sub-pill-19-1" onclick="switchSubPassage(19, 1)">⚫ 1: Tatterbridge Art & Jane Potter Museum</button>
+                <button class="sub-pill-btn" id="sub-pill-19-2" onclick="switchSubPassage(19, 2)">⚫ 2: Denby Pottery Village</button>
+                <button class="sub-pill-btn" id="sub-pill-19-3" onclick="switchSubPassage(19, 3)">⚫ 3: Childhood in Bat Trang</button>
+                <button class="sub-pill-btn" id="sub-pill-19-4" onclick="switchSubPassage(19, 4)">⚫ 4: Thanh Tien Paper Flower Craft</button>
+            </div>
+
+            <!-- Passage 19-1 -->
+            <div class="white-rounded-card" id="card-ex19-p1">
+                <h2 class="passage-main-title">⚫ 1: Tatterbridge Art & Jane Potter Museum</h2>
+                <div class="passage-body-text">
+                    Many visitors come to Tatterbridge to see the wonderful art <span class="blank-interactive-box" id="box-19-1-1">[(1) ?]</span> and museums, the beautiful buildings and the fantastic parks. Few people go outside the city, and so they miss out on experiencing the scenery and the fascinating history of this beautiful area. This brochure will tell you what you can see if you <span class="blank-interactive-box" id="box-19-1-2">[(2) ?]</span> a short bus ride out of the city.
+                    <br><br>
+                    The beautiful village of Tatterbridge was home to the children’s writer Jane Potter, <span class="blank-interactive-box" id="box-19-1-3">[(3) ?]</span> stories of Benjamin Bear are loved by adults and children around the world. Jane Potter's home is now a museum and tea shop, and is well worth a visit just for its wonderful gardens. It also has a gift shop where you can buy <span class="blank-interactive-box" id="box-19-1-4">[(4) ?]</span> and books. Tatterbridge has a number of interesting shops including an excellent cake shop, and ‘Wendy’s Gift shop’ where you can find lots of unusual gifts made <span class="blank-interactive-box" id="box-19-1-5">[(5) ?]</span> hand by local artists. Lovers of Jane Potter’s books should also walk to the Green Valley woods, which have not changed since Jane Potter wrote her stories there one hundred years ago.
+                </div>
+                <button class="translation-toggle-btn" onclick="toggleTranslation('trans-19-1')">✨ Mở dịch đoạn này</button>
+                <div class="translation-content-box" id="trans-19-1">
+                    Nhiều du khách đến Tatterbridge để xem các phòng trưng bày nghệ thuật tuyệt vời và viện bảo tàng, những tòa nhà đẹp đẽ và những công viên tuyệt diệu. Ít người đi ra ngoài thành phố, và vì vậy họ bỏ lỡ cơ hội trải nghiệm phong cảnh cũng như lịch sử hấp dẫn của khu vực xinh đẹp này. Cuốn sách nhỏ này sẽ cho bạn biết những gì bạn có thể thấy nếu bạn đi một chuyến xe buýt ngắn ra khỏi thành phố.
+                    <br><br>Ngôi làng xinh đẹp Tatterbridge từng là quê hương của nhà văn viết cho thiếu nhi Jane Potter, người có những câu chuyện về Gấu Benjamin được người lớn và trẻ em trên khắp thế giới yêu thích. Ngôi nhà của Jane Potter giờ đây là một bảo tàng và quán trà, rất đáng để ghé thăm chỉ để ngắm những khu vườn tuyệt vời của nó. Nó cũng có một cửa hàng quà tặng nơi bạn có thể mua quà lưu niệm và sách. Tatterbridge có một số cửa hàng thú vị bao gồm một cửa hàng bánh kem tuyệt vời và 'Cửa hàng quà tặng của Wendy' nơi bạn có thể tìm thấy nhiều món quà độc đáo được làm thủ công bởi các nghệ sĩ địa phương. Những người yêu thích sách của Jane Potter cũng nên đi bộ đến khu rừng Thung lũng Xanh, nơi không hề thay đổi kể từ khi Jane Potter viết những câu chuyện của mình ở đó một trăm năm trước.
+                </div>
+            </div>
+
+            <!-- Passage 19-2 -->
+            <div class="white-rounded-card" id="card-ex19-p2" style="display: none;">
+                <h2 class="passage-main-title">⚫ 2: Denby Pottery Village</h2>
+                <div class="passage-body-text">
+                    Denby is a village in the county of Derbyshire, England. It is the home of the famous Denby Pottery, <span class="blank-interactive-box" id="box-19-2-1">[(1) ?]</span> is made from the finest local clay. Going around the village, we can see <span class="blank-interactive-box" id="box-19-2-2">[(2) ?]</span> hand-craft pottery collections. They still use <span class="blank-interactive-box" id="box-19-2-3">[(3) ?]</span> of the original techniques passed down through generations. In Denby products, we can see their beauty and function which make them <span class="blank-interactive-box" id="box-19-2-4">[(4) ?]</span>. Today Denby is also a <span class="blank-interactive-box" id="box-19-2-5">[(5) ?]</span> attraction. Visitors can make pottery in workshops or find out about the history of pottery in the museum.
+                </div>
+                <button class="translation-toggle-btn" onclick="toggleTranslation('trans-19-2')">✨ Mở dịch đoạn này</button>
+                <div class="translation-content-box" id="trans-19-2">
+                    Denby là một ngôi làng ở hạt Derbyshire, nước Anh. Đây là quê hương của hãng gốm sứ Denby nổi tiếng, sản phẩm được làm từ đất sét địa phương tốt nhất. Đi quanh làng, chúng ta có thể ngắm nhìn bộ sưu tập gốm thủ công của các nghệ nhân. Họ vẫn sử dụng một vài kỹ thuật ban đầu được truyền lại qua nhiều thế hệ. Trong các sản phẩm của Denby, chúng ta có thể thấy vẻ đẹp và công năng của chúng đã làm cho chúng trở nên nổi tiếng thế giới. Ngày nay Denby cũng là một điểm thu hút khách du lịch. Du khách có thể tự tay làm gốm trong các xưởng thực hành hoặc tìm hiểu về lịch sử nghề gốm trong bảo tàng.
+                </div>
+            </div>
+
+            <!-- Passage 19-3 -->
+            <div class="white-rounded-card" id="card-ex19-p3" style="display: none;">
+                <h2 class="passage-main-title">⚫ 3: My Childhood in Bat Trang</h2>
+                <div class="passage-body-text">
+                    I’m fascinated <span class="blank-interactive-box" id="box-19-3-1">[(1) ?]</span> traditional handicrafts. At weekends, I usually go to Bat Trang where I was born. It’s a <span class="blank-interactive-box" id="box-19-3-2">[(2) ?]</span> village not far from Ha Noi center. My uncle and my aunt still live in Bat Trang and they own a big workshop there. In fact, my grandparents <span class="blank-interactive-box" id="box-19-3-3">[(3) ?]</span> that workshop and some years ago, my uncle and my aunt <span class="blank-interactive-box" id="box-19-3-4">[(4) ?]</span> the business because my grandparents are very old. My grandfather is a well-known artisan in the village. Every time I go there, he teaches me how <span class="blank-interactive-box" id="box-19-3-5">[(5) ?]</span> things from clay such as pots, vases and bowls.
+                </div>
+                <button class="translation-toggle-btn" onclick="toggleTranslation('trans-19-3')">✨ Mở dịch đoạn này</button>
+                <div class="translation-content-box" id="trans-19-3">
+                    Tôi bị mê hoặc bởi những món đồ thủ công mỹ nghệ truyền thống. Vào cuối tuần, tôi thường đến Bát Tràng nơi tôi sinh ra. Đó là một ngôi làng gốm sứ nằm không xa trung tâm Hà Nội. Chú và dì của tôi vẫn sống ở Bát Tràng và họ sở hữu một nhà xưởng lớn ở đó. Thực tế, ông bà tôi đã khởi xướng nhà xưởng đó và vài năm trước, chú và dì tôi đã tiếp quản công việc kinh doanh vì ông bà đã rất già. Ông tôi là một nghệ nhân nổi tiếng trong làng. Mỗi lần tôi đến đó, ông lại dạy tôi cách nặn các món đồ từ đất sét như nồi, bình hoa và bát.
+                </div>
+            </div>
+
+            <!-- Passage 19-4 -->
+            <div class="white-rounded-card" id="card-ex19-p4" style="display: none;">
+                <h2 class="passage-main-title">⚫ 4: Thanh Tien Paper Flower Craft</h2>
+                <div class="passage-body-text">
+                    Thanh Tien, a village in Phu Mau Commune, Phu Vang District, is located about 10 kilometers from the centre of Hue city, opposite the ancient town of Bao Vinh. The village is famous for its traditional <span class="blank-interactive-box" id="box-19-4-1">[(1) ?]</span> of making paper flowers. Local artisans skillfully make paper flowers of different types <span class="blank-interactive-box" id="box-19-4-2">[(2) ?]</span> lotuses, roses, orchids, apricots, chrysanthemums, gerberas, and dahlias, and of a wide range of colours.
+                    <br><br>
+                    Around lunar October villagers begin making these paper flowers. They have to prepare bamboo sticks, paper and dyeing materials. Sometimes they have to mix colours to create colours of their own wish that can satisfy their passion and imagination for the type of flowers they want to make. From mid lunar December when Tet is around the corner, colourful paper flowers can be seen on many streets of Hue. People use paper flowers <span class="blank-interactive-box" id="box-19-4-3">[(3) ?]</span> religious and decoration purposes.
+                    <br><br>
+                    These days though fresh flowers are preferred, paper flowers remain an integral part in the spiritual life of many Hue people, who reserve a special place for these flowers on their ancestors’ altar. Making paper flowers not only provides an additional <span class="blank-interactive-box" id="box-19-4-4">[(4) ?]</span> of income for local residents, but also is an art <span class="blank-interactive-box" id="box-19-4-5">[(5) ?]</span> has been revived by passionate local artisans. It is this art that makes Thanh Tien a not-to-be-missed destination for tourists who come to Hue.
+                </div>
+                <button class="translation-toggle-btn" onclick="toggleTranslation('trans-19-4')">✨ Mở dịch đoạn này</button>
+                <div class="translation-content-box" id="trans-19-4">
+                    Thanh Tiên, một ngôi làng thuộc xã Phú Mậu, huyện Phú Vang, nằm cách trung tâm thành phố Huế khoảng 10 km, đối diện với phố cổ Bao Vinh. Ngôi làng nổi tiếng với nghề thủ công truyền thống làm hoa giấy nghệ thuật. Các nghệ nhân địa phương khéo léo tạo ra các loại hoa giấy khác nhau như sen, hồng, lan, mai, cúc, đồng tiền, thược dược với đủ loại màu sắc.
+                    <br><br>Khoảng tháng 10 âm lịch, người dân trong làng bắt đầu làm những bông hoa giấy này. Họ phải chuẩn bị tre, giấy và nguyên liệu nhuộm màu. Đôi khi họ phải pha trộn màu sắc để tạo ra màu sắc theo ý muốn đáp ứng niềm đam mê và trí tưởng tượng của mình. Từ giữa tháng Chạp khi Tết đã cận kề, những bông hoa giấy rực rỡ sắc màu xuất hiện trên nhiều tuyến phố Huế. Người dân sử dụng hoa giấy cho mục đích tâm linh tôn giáo và trang trí.
+                    <br><br>Ngày nay dù hoa tươi được ưa chuộng hơn nhưng hoa giấy vẫn là một bộ phận không thể thiếu trong đời sống tâm linh của nhiều người dân Huế, họ luôn dành một vị trí trang nghiêm cho những loài hoa này trên bàn thờ gia tiên. Làm hoa giấy không chỉ mang lại nguồn thu nhập bổ sung cho người dân địa phương mà còn là một loại hình nghệ thuật đã được hồi sinh bởi những nghệ nhân tâm huyết. Chính loại hình nghệ thuật này đã giúp Thanh Tiên trở thành điểm đến không thể bỏ qua của du khách khi đến Huế.
+                </div>
+            </div>
+        </div>
+        <div class="right-pane" id="right-ex-19"></div>
+
+
+        <!-- ============================== WORKSPACE EXERCISE 20 ============================== -->
+        <div class="left-pane" id="left-ex-20">
+            <div class="sub-passage-nav">
+                <button class="sub-pill-btn active" id="sub-pill-20-1" onclick="switchSubPassage(20, 1)">⚫ 1: Bau Truc Pottery Craft</button>
+                <button class="sub-pill-btn" id="sub-pill-20-2" onclick="switchSubPassage(20, 2)">⚫ 2: Field Trip to Bat Trang</button>
+                <button class="sub-pill-btn" id="sub-pill-20-3" onclick="switchSubPassage(20, 3)">⚫ 3: Dong Ho: Artisan Nguyen Huu Sam</button>
+                <button class="sub-pill-btn" id="sub-pill-20-4" onclick="switchSubPassage(20, 4)">⚫ 4: Vong Village Com Speciality</button>
+            </div>
+
+            <!-- Passage 20-1 -->
+            <div class="white-rounded-card" id="card-ex20-p1">
+                <h2 class="passage-main-title">⚫ 1: Bau Truc Pottery Craft</h2>
+                <div class="passage-body-text">
+                    Bau Truc pottery items are made from clay from the Quao River mixed with sand. Clay is collected from the river only once a year, each lasting for half a month. Clay is taken more or less depending on the ability of each person. In the clay collecting season, local people try to take as much clay as they can to store, for use in the entire year.
+                    <br><br>
+                    Currently, people in Bau Truc pottery village still make pottery items in the traditional way. They do not use the wheel but the craftsmen have to turn around the products. The potters shape their products by skillful hands and feet around a pole-round pillar, rather than on the wheel. From this step, silky clay block initially gradually forms a smooth rounded hollow blocks, then the formation of flower vases, or water pots.
+                    <br><br>
+                    Bau Truc's craftsmen use wet cloths to make the product surface smooth. These items are decorated with seashells, snails or hand-made paintings featuring the daily life of Bau Truc's people.
+                </div>
+                <button class="translation-toggle-btn" onclick="toggleTranslation('trans-20-1')">✨ Mở dịch đoạn này</button>
+                <div class="translation-content-box" id="trans-20-1">
+                    Các sản phẩm gốm Bàu Trúc được làm từ đất sét lấy từ sông Quao pha với cát. Đất sét chỉ được thu hoạch từ lòng sông mỗi năm một lần, mỗi đợt kéo dài nửa tháng. Lượng đất sét lấy được nhiều hay ít tùy thuộc vào khả năng của mỗi người. Vào mùa thu hoạch đất sét, người dân địa phương cố gắng lấy càng nhiều đất sét tốt để dự trữ, sử dụng cho cả năm.
+                    <br><br>Hiện nay, người dân làng gốm Bàu Trúc vẫn làm ra các sản phẩm gốm theo phương pháp truyền thống. Họ không dùng bàn xoay mà người thợ phải tự mình xoay quanh sản phẩm. Người thợ gốm tạo hình sản phẩm bằng đôi tay và đôi chân khéo léo của mình xung quanh một chiếc cột trụ tròn, chứ không phải trên bàn xoay. Từ bước này, khối đất sét mịn màng ban đầu dần hình thành những khối rỗng tròn nhẵn, rồi hình thành những bình hoa, hay vại nước.
+                    <br><br>Nghệ nhân Bàu Trúc dùng những tấm vải ướt để làm cho bề mặt sản phẩm được nhẵn mịn. Các sản phẩm này được trang trí bằng vỏ sò, vỏ ốc hoặc những bức tranh vẽ thủ công mô tả cuộc sống thường nhật của người dân Bàu Trúc.
+                </div>
+            </div>
+
+            <!-- Passage 20-2 -->
+            <div class="white-rounded-card" id="card-ex20-p2" style="display: none;">
+                <h2 class="passage-main-title">⚫ 2: A Field Trip to Bat Trang</h2>
+                <div class="passage-body-text">
+                    Last month, my English class went on a field trip to one of the most ancient villages in Viet Nam: Bat Trang. That day all of us got up very early so that we could arrive at the village early in the morning. When we got there, we were all astonished by a variety of ceramic products, most of which are for ordinary use such as bowls, cups, plates and pots.
+                    <br><br>
+                    Since there were up to twenty members in our class, we decided not to join the buffalo tour. Instead, we took a walk for sightseeing and shopping around. After we had visited some of the ceramic stores along the road in the village, our teacher took us to Bat Trang Porcelain and Pottery Market. This was the most interesting part of our trip.
+                    <br><br>
+                    The local people instructed us to make pottery products by ourselves and introduced the tradition of the village. We were told that pottery-making skills were passed down from generation to generation in the village. Before we left, the locals gave us small ceramic key chains as souvenirs. We really looked forward to another trip to Bat Trang.
+                </div>
+                <button class="translation-toggle-btn" onclick="toggleTranslation('trans-20-2')">✨ Mở dịch đoạn này</button>
+                <div class="translation-content-box" id="trans-20-2">
+                    Tháng trước, lớp học tiếng Anh của tôi đã có một chuyến đi thực tế đến một trong những ngôi làng cổ kính nhất Việt Nam: Bát Tràng. Ngày hôm đó tất cả chúng tôi đều dậy rất sớm để có thể đến làng vào buổi sáng sớm. Khi đến đó, tất cả chúng tôi đều ngạc nhiên trước sự đa dạng của các sản phẩm gốm sứ, hầu hết là đồ dùng thông thường như bát, cốc, đĩa và nồi.
+                    <br><br>Vì lớp học có tới hai mươi thành viên nên chúng tôi quyết định không tham gia chuyến tham quan bằng xe trâu. Thay vào đó, chúng tôi đi bộ để ngắm cảnh và mua sắm xung quanh. Sau khi đã tham quan một số cửa hàng gốm sứ ven đường trong làng, cô giáo đưa chúng tôi đến Chợ Gốm Sứ Bát Tràng. Đây là phần thú vị nhất trong chuyến đi của chúng tôi.
+                    <br><br>Người dân địa phương đã hướng dẫn chúng tôi tự tay làm các sản phẩm gốm và giới thiệu về truyền thống của làng. Chúng tôi được biết kỹ năng làm gốm được truyền từ thế hệ này sang thế hệ khác trong làng. Trước khi rời đi, người dân địa phương đã tặng chúng tôi những chiếc móc khóa bằng gốm nhỏ làm quà lưu niệm. Chúng tôi thực sự mong muốn có một chuyến đi khác tới Bát Tràng.
+                </div>
+            </div>
+
+            <!-- Passage 20-3 -->
+            <div class="white-rounded-card" id="card-ex20-p3" style="display: none;">
+                <h2 class="passage-main-title">⚫ 3: Dong Ho Village - Artisan Nguyen Huu Sam</h2>
+                <div class="passage-body-text">
+                    Recently, we made a trip to visit Dong Ho village with a desire to meet the old artisan - Nguyen Huu Sam. Just when we arrived at the dyke in the village and talked with the villagers about the artisan, they intimately told us about him.
+                    <br><br>
+                    The old house owned by the artisan is situated in a long alley of the village. On the walls of the house there are many folk paintings in different genres, from daily life paintings to landscape paintings shown in a set of “four seasons” and "four times".
+                    <br><br>
+                    Mr. Sam told us about his past. When he was three years old, he was instructed in the craft of making Dong Ho paintings by his father. At five, he could help his father apply the Dong Ho paintings, and learn how to print the paper with proper colors. At seven, he was able to draw with a pen and make the most difficult samples. Years went by and the soul of Dong Ho folk paintings has kept seashell powder paint to the poonah-paper.
+                    <br><br>
+                    In the 1940s, this craft flourished. At that time, he was assigned by his parents to take the paintings to the market for sale. Mr. Sam said that 17 families in the village have been engaged in making Dong Ho paintings.
+                    <br><br>
+                    Artisan Sam has always been devoted to the making of Dong Ho paintings and has waited for opportunities to restore this traditional craft. In 1967, when the local authorities assigned him to restore the traditional genre of Dong Ho folk paintings, he gathered 50 villagers with professional skills and collected hundreds of woodblocks to establish the Dong Ho Painting Cooperative. Thanks to his efforts, such famous paintings as “Rat’s wedding”, “Rooster”, “Scene of jealousy” and “Writing verses about precious flowers” have been revived. Dong Ho paintings have been available in many parts of the world such as Japan, France, Germany, Singapore and the United States.
+                </div>
+                <button class="translation-toggle-btn" onclick="toggleTranslation('trans-20-3')">✨ Mở dịch đoạn này</button>
+                <div class="translation-content-box" id="trans-20-3">
+                    Gần đây, chúng tôi đã thực hiện một chuyến đi thăm làng Đông Hồ với mong muốn được gặp gỡ nghệ nhân lão thành - Nguyễn Hữu Sâm. Ngay khi chúng tôi đến con đê trong làng và trò chuyện với những người dân làng về nghệ nhân, họ đã kể cho chúng tôi nghe về ông một cách thân mật.
+                    <br><br>Ngôi nhà cổ của nghệ nhân nằm trong một con ngõ dài của làng. Trên tường nhà treo nhiều bức tranh dân gian thuộc các thể loại khác nhau, từ tranh sinh hoạt đời thường đến tranh phong cảnh thể hiện trong bộ “tứ quý” và “tứ thời”.
+                    <br><br>Cụ Sâm kể cho chúng tôi nghe về quá khứ của cụ. Khi mới ba tuổi, cụ đã được cha hướng dẫn nghề làm tranh Đông Hồ. Lên năm tuổi, cụ đã có thể giúp cha bồi tranh Đông Hồ và học cách in giấy với màu sắc phù hợp. Lên bảy tuổi, cụ đã có thể vẽ bằng bút và tạo nên những bản mẫu khó nhất. Năm tháng trôi qua, linh hồn tranh dân gian Đông Hồ vẫn lưu giữ màu sơn điệp cát trên giấy dó.
+                    <br><br>Vào những năm 1940, nghề này rất hưng thịnh. Lúc đó, cụ được bố mẹ giao nhiệm vụ mang tranh ra chợ bán. Cụ Sâm cho biết trong làng có 17 hộ gia đình theo nghề làm tranh Đông Hồ.
+                    <br><br>Nghệ nhân Sâm luôn tận tụy với việc làm tranh Đông Hồ và chờ đợi cơ hội để khôi phục nghề truyền thống này. Năm 1967, khi chính quyền địa phương giao nhiệm vụ khôi phục dòng tranh dân gian Đông Hồ truyền thống, cụ đã tập hợp 50 dân làng có tay nghề chuyên môn và thu thập hàng trăm mộc bản để thành lập Hợp tác xã Tranh Đông Hồ. Nhờ nỗ lực của cụ, những bức tranh nổi tiếng như “Đám cưới chuột”, “Gà trống”, “Đánh ghen” và “Thơ đề hoa quý” đã được hồi sinh. Tranh Đông Hồ đã có mặt ở nhiều nơi trên thế giới như Nhật Bản, Pháp, Đức, Singapore và Hoa Kỳ.
+                </div>
+            </div>
+
+            <!-- Passage 20-4 -->
+            <div class="white-rounded-card" id="card-ex20-p4" style="display: none;">
+                <h2 class="passage-main-title">⚫ 4: Vong Village Com Speciality</h2>
+                <div class="passage-body-text">
+                    Vong, a small village in Ha Noi, is famous for a speciality food: com (young sticky rice flakes). To make com, artisans follow a series of steps. They preserve the techniques by passing them down to their sons. In the past, people made com by hand, but now they use machines for some steps to shorten the process. They wrap the final product in two layers of leaves to preserve its fragrance before selling it to consumers. Com Lang Vong is well known in Viet Nam as a speciality of Ha Noi autumn.
+                </div>
+                <button class="translation-toggle-btn" onclick="toggleTranslation('trans-20-4')">✨ Mở dịch đoạn này</button>
+                <div class="translation-content-box" id="trans-20-4">
+                    Vòng, một ngôi làng nhỏ ở Hà Nội, nổi tiếng với món ăn đặc sản: cốm (vảy gạo nếp non). Để làm cốm, các nghệ nhân phải thực hiện một loạt các bước tỉ mỉ. Họ bảo tồn kỹ thuật bằng cách truyền lại cho con trai của mình. Trước đây, người dân làm cốm bằng tay nhưng nay họ đã sử dụng máy móc ở một số công đoạn để rút ngắn quy trình. Họ bọc sản phẩm cuối cùng trong hai lớp lá để giữ được hương thơm của cốm trước khi bán cho người tiêu dùng. Cốm làng Vòng nổi tiếng ở Việt Nam như một món quà đặc sản của mùa thu Hà Nội.
+                </div>
+            </div>
+        </div>
+        <div class="right-pane" id="right-ex-20"></div>
+
+
+        <!-- ============================== WORKSPACE EXERCISE 21 ============================== -->
+        <div class="left-pane" id="left-ex-21">
+            <div class="sub-passage-nav">
+                <button class="sub-pill-btn active" id="sub-pill-21-1" onclick="switchSubPassage(21, 1)">⚫ 1: Vietnamese Embroidery (Quat Dong)</button>
+                <button class="sub-pill-btn" id="sub-pill-21-2" onclick="switchSubPassage(21, 2)">⚫ 2: The Role of Local Communities</button>
+            </div>
+
+            <!-- Passage 21-1 -->
+            <div class="white-rounded-card" id="card-ex21-p1">
+                <h2 class="passage-main-title">⚫ 1: Vietnamese Embroidery</h2>
+                <div class="passage-body-text">
+                    Embroidery is not merely a craft in Vietnam; it is associated with history, symbolism, and artistic expression. Villages like Quat Dong, situated near Hanoi, <span class="blank-interactive-box" id="box-21-1-1">[(1) ?]</span>. Here, women, and sometimes men, dedicate themselves to the art of transforming simple fabrics into works of breathtaking beauty.
+                    <br><br>
+                    Using silk or cotton threads, <span class="blank-interactive-box" id="box-21-1-2">[(2) ?]</span>. The vibrant colors and delicate needlework tell stories, depicting scenes from folklore, religious symbols, or even personal narratives.
+                    <br><br>
+                    Beyond their aesthetic appeal, <span class="blank-interactive-box" id="box-21-1-3">[(3) ?]</span>. Traditional garments adorned with intricate embroidery are worn during special occasions and ceremonies, symbolizing social status, personal beliefs, and cultural heritage. <span class="blank-interactive-box" id="box-21-1-4">[(4) ?]</span>, embroidery has also found its way onto modern clothing and accessories, ensuring the continuation of this captivating art form.
+                    <br><br>
+                    <span style="font-weight: 700; color: var(--primary-purple);">Danh sách các câu đã rút gọn để ghép nối:</span>
+                    <ul style="padding-left: 20px; font-size: 14.5px; margin-top: 8px; color: #555;">
+                        <li><b>A.</b> In contemporary times, while the traditional motifs continue to inspire</li>
+                        <li><b>B.</b> they meticulously create intricate patterns and motifs that draw inspiration from nature, mythology, and everyday life</li>
+                        <li><b>C.</b> Vietnamese embroidery carries cultural significance</li>
+                        <li><b>D.</b> have nurtured this tradition for centuries</li>
+                    </ul>
+                </div>
+                <button class="translation-toggle-btn" onclick="toggleTranslation('trans-21-1')">✨ Mở dịch đoạn này</button>
+                <div class="translation-content-box" id="trans-21-1">
+                    Thêu thùa không chỉ đơn thuần là một nghề thủ công ở Việt Nam; nó gắn liền với lịch sử, biểu tượng và sự biểu đạt nghệ thuật. Những ngôi làng như Quất Động, nằm gần Hà Nội, đã nuôi dưỡng truyền thống này qua nhiều thế kỷ. Ở đây, phụ nữ, và đôi khi cả nam giới, cống hiến hết mình cho nghệ thuật biến những tấm vải mộc mạc thành những tác phẩm mang vẻ đẹp ngoạn mục.
+                    <br><br>Sử dụng những sợi chỉ tơ tằm hay chỉ bông, họ tạo nên một cách tỉ mỉ các hoa văn, họa tiết tinh xảo lấy cảm hứng từ thiên nhiên, thần thoại và cuộc sống thường nhật. Màu sắc rực rỡ và đường kim mũi chỉ tinh tế kể những câu chuyện, khắc họa những cấu trúc trong đời sống...
+                </div>
+            </div>
+
+            <!-- Passage 21-2 -->
+            <div class="white-rounded-card" id="card-ex21-p2" style="display: none;">
+                <h2 class="passage-main-title">⚫ 2: The Role of Local Communities</h2>
+                <div class="passage-body-text">
+                    In many towns and cities, local communities play an important role in everyday life. <span class="blank-interactive-box" id="box-21-2-1">[(1) ?]</span> and activities that bring people together. For example, they might hold festivals, farmers' markets, or clean-up days. These events help to build relationships among residents and create a sense of belonging.
+                    <br><br>
+                    Community centers are common places <span class="blank-interactive-box" id="box-21-2-2">[(2) ?]</span>, such as sports, art, and language lessons. Many local communities also have volunteer groups that help those in need, such as food banks or shelters for the homeless. By participating in these activities, <span class="blank-interactive-box" id="box-21-2-3">[(3) ?]</span>.
+                    <br><br>
+                    <span class="blank-interactive-box" id="box-21-2-4">[(4) ?]</span>. When residents support local shops and restaurants, they help boost the local economy. A close-knit community often has better communication and cooperation, which can lead to improvements in local services and facilities.
+                    <br><br>
+                    <span style="font-weight: 700; color: var(--primary-purple);">Danh sách các câu đã rút gọn để ghép nối:</span>
+                    <ul style="padding-left: 20px; font-size: 14.5px; margin-top: 8px; color: #555;">
+                        <li><b>A.</b> where people can join different classes and activities</li>
+                        <li><b>B.</b> Local businesses also benefit from a strong community</li>
+                        <li><b>C.</b> Local community groups often organize events</li>
+                        <li><b>D.</b> people can contribute to their community and make a positive impact</li>
+                    </ul>
+                </div>
+                <button class="translation-toggle-btn" onclick="toggleTranslation('trans-21-2')">✨ Mở dịch đoạn này</button>
+                <div class="translation-content-box" id="trans-21-2">
+                    Tại nhiều thị trấn và thành phố, các cộng đồng địa phương đóng một vai trò quan trọng trong cuộc sống hàng ngày. Các nhóm cộng đồng địa phương thường tổ chức các sự kiện và hoạt động gắn kết mọi người lại với nhau. Ví dụ, họ có thể tổ chức các lễ hội, chợ nông sản...
+                </div>
+            </div>
+        </div>
+        <div class="right-pane" id="right-ex-21"></div>
+
+    </div>
+
+    <script>
+        const quizMasterData = [
+            // EXERCISE 16
+            { id: 1, tab: 16, sub: 1, type: "mc", question: "Question 1: ...important community (1)_________.", options: ["neighbor", "helper", "tourist", "adult"], correct: "helper", blankId: "box-16-1", answerLabel: "B. helper", evidence: "A local garbage collector is an important community (1)_________.", translation: "Một người thu gom rác địa phương là một người trợ giúp cộng đồng quan trọng.", synonyms: "helper = supporter / community aide", analysis: "Dựa vào bối cảnh học thuật về người giúp ích cho xã hội, 'garbage collector' là một nghề làm sạch môi trường, đóng vai trò trợ giúp cộng đồng. Do đó, danh từ 'helper' là chuẩn nhất." },
+            { id: 2, tab: 16, sub: 1, type: "mc", question: "Question 2: ...waste that could harm our (2)______.", options: ["environment", "relationship", "production", "facility"], correct: "environment", blankId: "box-16-2", answerLabel: "A. environment", evidence: "...pick up waste that could harm our (2)______.", translation: "...thu gom rác thải có hại cho môi trường của chúng ta.", synonyms: "environment = ecosystem / surroundings", analysis: "Rác thải tồn đọng (waste) có tác động tiêu cực, gây ô nhiễm hủy hoại môi trường sống tự nhiên xung quanh. Do đó danh từ thích hợp nhất là 'environment'." },
+            { id: 3, tab: 16, sub: 1, type: "mc", question: "Question 3: After (3)______ waste from homes...", options: ["collecting", "collected", "to collect", "collect"], correct: "collecting", blankId: "box-16-3", answerLabel: "A. collecting", evidence: "After (3)______ waste from homes and businesses...", translation: "Sau khi thu gom rác thải từ các hộ gia đình và doanh nghiệp...", synonyms: "collecting = gathering / picking up", analysis: "Trong tiếng Anh, giới từ chỉ thời gian 'After' khi đứng trước một hành động làm trạng ngữ rút gọn sẽ đòi hỏi động từ ở dạng V-ing (Danh động từ): After + V-ing." },
+            { id: 4, tab: 16, sub: 1, type: "mc", question: "Question 4: ...the garbage is buried in the (4)_______ so that...", options: ["ground", "floor", "ocean", "sea"], correct: "ground", blankId: "box-16-4", answerLabel: "A. ground", evidence: "At the landfill, the garbage is buried in the (4)_______ so that...", translation: "Tại bãi chôn lấp, rác được chôn dưới mặt đất...", synonyms: "ground = earth / soil", analysis: "Cấu trúc hành động chôn rác thải tại bãi chôn lấp: 'buried in the ground' (chôn sâu dưới mặt đất/lòng đất). Các từ còn lại không khớp ngữ cảnh." },
+            { id: 5, tab: 16, sub: 1, type: "mc", question: "Question 5: ...reused to make new (5)________.", options: ["decisions", "creations", "products", "ideas"], correct: "products", blankId: "box-16-5", answerLabel: "C. products", evidence: "...it can be reused to make new (5)________.", translation: "...nó có thể được tái sử dụng để sản xuất các sản phẩm mới.", synonyms: "products = commodities / goods", analysis: "Mục đích của việc xử lý rác tái chế (recycling center) là để chuyển hóa vật liệu cũ thành các thành phẩm, vật dụng thương mại mới dùng được: 'make new products' (tạo ra sản phẩm mới)." },
+            { id: 6, tab: 16, sub: 1, type: "mc", question: "Question 6: This helps (6)________ the amount of waste...", options: ["raise", "remain", "increase", "reduce"], correct: "reduce", blankId: "box-16-6", answerLabel: "D. reduce", evidence: "This helps (6)________ the amount of waste that goes into landfills...", translation: "Việc này giúp giảm thiểu khối lượng rác thải đổ vào các bãi chôn lấp...", synonyms: "reduce = decrease / lessen", analysis: "Tái chế rác thải giúp hạn chế, giảm thiểu tải trọng rác thải thô đổ thẳng ra bãi chôn lấp, bảo vệ tài nguyên thiên nhiên. Động từ mang ý nghĩa giảm bớt duy nhất là 'reduce'." },
+            { id: 7, tab: 16, sub: 1, type: "mc", question: "Question 7: ...being a garbage collector can be (7)________ demanding work.", options: ["physics", "physically", "physic", "physical"], correct: "physically", blankId: "box-16-7", answerLabel: "B. physically", evidence: "...being a garbage collector can be (7)________ demanding work.", translation: "...trở thành một người gom rác có thể là một công việc đòi hỏi nặng nề về mặt thể chất.", synonyms: "physically demanding = arduous / labor-intensive", analysis: "Vị trí đứng trước tính từ 'demanding' đòi hỏi một trạng từ (adverb) bổ nghĩa mức độ cho tính từ đó. Trạng từ phù hợp duy nhất là 'physically' (về mặt thể lực/thể chất)." },
+            { id: 8, tab: 16, sub: 1, type: "mc", question: "Question 8: ...crucial role in (8)_________ the natural beauty...", options: ["preventing", "creating", "destroying", "preserving"], correct: "preserving", blankId: "box-16-8", answerLabel: "D. preserving", evidence: "Their work plays a crucial role in (8)_________ the natural beauty...", translation: "Công việc của họ đóng vai trò tối quan trọng trong việc gìn giữ vẻ đẹp tự nhiên...", synonyms: "preserving = protecting / conserving", analysis: "Hành động dọn rác giúp làm sạch, bảo tồn cảnh quan và nét đẹp của cộng đồng nguyên vẹn, do vậy động từ mang nghĩa tích cực thích hợp là 'preserving' (gìn giữ/bảo tồn)." },
+
+            // EXERCISE 18 - Passage 1
+            { id: 9, tab: 18, sub: 1, type: "mc", question: "Question 1: We're thrilled to announce (1)______ special event...", options: ["an", "a", "the", "no article"], correct: "a", blankId: "box-18-1", answerLabel: "B. a", evidence: "We're thrilled to announce (1)______ special event for our local community!", translation: "Chúng tôi vô cùng hào hứng thông báo về một sự kiện đặc biệt cho cộng đồng!", synonyms: "a special event = a particular occasion", analysis: "Sự kiện đặc biệt 'special event' là danh từ đếm được số ít, được nhắc tới lần đầu tiên trong văn bản và bắt đầu bằng phụ âm 's', do đó ta dùng mạo từ không xác định 'a'." },
+            { id: 10, tab: 18, sub: 1, type: "mc", question: "Question 2: It's a wonderful (2)_____ to connect...", options: ["pottery", "community", "opportunity", "handicraft"], correct: "opportunity", blankId: "box-18-2", answerLabel: "C. opportunity", evidence: "It's a wonderful (2)_____ to connect with your neighbors...", translation: "Đây là một cơ hội tuyệt vời để kết nối với những người hàng xóm...", synonyms: "opportunity = chance / opening", analysis: "Dựa vào bối cảnh diễn đạt ý nghĩa, bữa tối potluck là cơ hội thuận lợi giúp cư dân gặp gỡ gắn kết, vì vậy danh từ hợp lý nhất là 'opportunity' (cơ hội)." },
+            { id: 11, tab: 18, sub: 1, type: "mc", question: "Question 3: ...connect with your neighbors and (3)_____ new friends.", options: ["teach", "do", "take", "make"], correct: "make", blankId: "box-18-3", answerLabel: "D. make", evidence: "...connect with your neighbors and (3)_____ new friends.", translation: "...gặp gỡ những người hàng xóm của bạn và kết bạn mới.", synonyms: "make friends = build friendships", analysis: "Cụm động từ cố định (Collocation) không thể thay thế trong giao tiếp tiếng Anh: 'make friends' (kết bạn, làm quen bạn mới)." },
+            { id: 12, tab: 18, sub: 1, type: "mc", question: "Question 4: ...enjoy the evening (4)______ friends...", options: ["in", "to", "for", "with"], correct: "with", blankId: "box-18-4", answerLabel: "D. with", evidence: "...enjoy the evening (4)______ friends and family!", translation: "...tận hưởng buổi tối cùng bạn bè và gia đình!", synonyms: "with = accompanied by", analysis: "Giới từ chỉ sự đồng hành, cùng chung vui với những người thân thiết xung quanh trong buổi liên hoan: 'with' (cùng với, với)." },
+
+            // EXERCISE 18 - Passage 2
+            { id: 13, tab: 18, sub: 2, type: "mc", question: "Question 1: ...Tree Planting Day (1)_____ November 15th...", options: ["from", "at", "on", "to"], correct: "on", blankId: "box-18-2-1", answerLabel: "C. on", evidence: "...Community Tree Planting Day (1)_____ November 15th...", translation: "...Ngày trồng cây cộng đồng vào ngày 15 tháng 11...", synonyms: "on = during the specific date of", analysis: "Quy tắc ngữ pháp về giới từ chỉ mốc thời gian: Luôn dùng giới từ 'on' trước các danh từ chỉ ngày cụ thể trong tháng (on November 15th)." },
+            { id: 14, tab: 18, sub: 2, type: "mc", question: "Question 2: ...make our (2)______ park greener...", options: ["attractive", "world-famous", "local", "original"], correct: "local", blankId: "box-18-2-2", answerLabel: "C. local", evidence: "The event aims to make our (2)______ park greener and more beautiful...", translation: "Sự kiện nhằm mục đích làm cho công viên địa phương của chúng ta trở nên xanh mát hơn...", synonyms: "local park = neighborhood park", analysis: "Đây là sự kiện cộng đồng cấp khu phố, hướng tới công viên nằm ngay trong địa bàn sinh sống của người dân, tính từ chuẩn nhất là 'local' (địa phương)." },
+            { id: 15, tab: 18, sub: 2, type: "mc", question: "Question 3: ...providing all (3)______ tools...", options: ["unnecessary", "necessarily", "necessity", "necessary"], correct: "necessary", blankId: "box-18-2-3", answerLabel: "D. necessary", evidence: "We will be providing all (3)______ tools and saplings...", translation: "Chúng tôi sẽ cung cấp đầy đủ các dụng cụ và cây non cần thiết...", synonyms: "necessary = required / needed", analysis: "Đứng trước cụm danh từ 'tools and saplings' cần một tính từ (adjective) bổ nghĩa chỉ tính chất hữu ích cần dùng, chọn tính từ 'necessary' (cần thiết)." },
+            { id: 16, tab: 18, sub: 2, type: "mc", question: "Question 4: This is (4)______ fantastic opportunity...", options: ["an", "no article", "a", "the"], correct: "a", blankId: "box-18-2-4", answerLabel: "C. a", evidence: "This is (4)______ fantastic opportunity to contribute...", translation: "Đây là một cơ hội vô cùng tuyệt vời để đóng góp...", synonyms: "a fantastic opportunity = a great chance", analysis: "Mặc dù danh từ 'opportunity' bắt đầu bằng một nguyên âm, nhưng trước nó có tính từ bổ nghĩa 'fantastic' bắt đầu bằng một phụ âm /f/. Do đó, ta phải dùng mạo từ 'a' thay vì 'an'." },
+
+            // EXERCISE 19 - Passage 1
+            { id: 17, tab: 19, sub: 1, type: "mc", question: "Question 1: ...wonderful art (1)_________ and museums...", options: ["workshops", "galleries", "restaurant", "stations"], correct: "galleries", blankId: "box-19-1-1", answerLabel: "B. galleries", evidence: "...see the wonderful art (1)_________ and museums...", translation: "...xem các phòng trưng bày nghệ thuật tuyệt đẹp và viện bảo tàng...", synonyms: "art galleries = art exhibition halls", analysis: "Cụm từ phối hợp đồng đẳng song hành bổ ngữ cho lĩnh vực nghệ thuật trưng bày văn hóa: 'art galleries and museums' (các phòng triển lãm tranh nghệ thuật và bảo tàng)." },
+            { id: 18, tab: 19, sub: 1, type: "mc", question: "Question 2: ...if you (2)________ a short bus ride...", options: ["bring", "take", "drive", "sail"], correct: "take", blankId: "box-19-1-2", answerLabel: "B. take", evidence: "...if you (2)________ a short bus ride out of the city.", translation: "...nếu bạn thực hiện một chuyến đi xe buýt ngắn ra ngoài thành phố.", synonyms: "take a bus ride = travel by bus", analysis: "Động từ kết hợp cố định (Collocation) diễn đạt hành động đi xe hoặc tham gia một hành trình vận chuyển ngắn: 'take a ride' hoặc 'take a bus ride'." },
+            { id: 19, tab: 19, sub: 1, type: "mc", question: "Question 3: ...Jane Potter, (3)_____ stories of Benjamin Bear...", options: ["whom", "which", "whose", "that"], correct: "whose", blankId: "box-19-1-3", answerLabel: "C. whose", evidence: "...Jane Potter, (3)_____ stories of Benjamin Bear are loved...", translation: "...Jane Potter, người có các câu chuyện về chú Gấu Benjamin được yêu thích...", synonyms: "whose stories = her stories", analysis: "Đại từ quan hệ chỉ quyền sở hữu đứng trước danh từ chính 'stories' bổ ngữ cho tiền từ là nhà văn Jane Potter: 'whose' (người mà có câu chuyện)." },
+            { id: 20, tab: 19, sub: 1, type: "mc", question: "Question 4: ...where you can buy (4)________ and books.", options: ["souvenirs", "materials", "costumes", "vegetables"], correct: "souvenirs", blankId: "box-19-1-4", answerLabel: "A. souvenirs", evidence: "...It also has a gift shop where you can buy (4)________ and books.", translation: "...Nó cũng có một cửa hàng quà tặng nơi bạn có thể mua quà lưu niệm và sách.", synonyms: "souvenirs = keepsakes / mementos", analysis: "Tại cửa hàng lưu niệm của bảo tàng, du khách có thể chọn mua quà lưu niệm (souvenirs) và sách lưu niệm." },
+            { id: 21, tab: 19, sub: 1, type: "mc", question: "Question 5: ...unusual gifts made (5)_________ hand by local...", options: ["at", "with", "by", "in"], correct: "by", blankId: "box-19-1-5", answerLabel: "C. by", evidence: "...unusual gifts made (5)_________ hand by local artists.", translation: "...các món quà độc đáo được làm bằng tay thủ công bởi các nghệ sĩ địa phương.", synonyms: "made by hand = handcrafted", analysis: "Cụm từ cố định trong tiếng Anh thể hiện tính chất chế tác thủ công không dùng máy móc cơ khí: 'made by hand' (làm thủ công bằng tay)." },
+
+            // EXERCISE 19 - Passage 2
+            { id: 22, tab: 19, sub: 2, type: "mc", question: "Question 1: ...famous Denby Pottery, (1)________ is made...", options: ["whom", "which", "when", "where"], correct: "which", blankId: "box-19-2-1", answerLabel: "B. which", evidence: "...famous Denby Pottery, (1)________ is made from the finest local clay.", translation: "...thương hiệu gốm sứ Denby nổi tiếng, cái mà được sản xuất từ loại đất sét địa phương hảo hạng nhất.", synonyms: "which = that pottery", analysis: "Đại từ quan hệ thay thế cho danh từ chỉ vật thể 'Denby Pottery' đứng làm chủ ngữ của mệnh đề quan hệ không xác định (đứng sau dấu phẩy), bắt buộc sử dụng 'which'." },
+            { id: 23, tab: 19, sub: 2, type: "mc", question: "Question 2: ...we can see (2)______ hand-craft pottery...", options: ["technician", "actors", "artists", "artisans"], correct: "artisans", blankId: "box-19-2-2", answerLabel: "D. artisans", evidence: "...we can see (2)______ hand-craft pottery collections.", translation: "...chúng ta có thể nhìn ngắm bộ sưu tập gốm thủ công của các nghệ nhân.", synonyms: "artisans = skilled craftsmen", analysis: "Trong bối cảnh làng nghề gốm sứ thủ công truyền thống, những người thợ có tay nghề tinh xảo làm ra các sản phẩm nghệ thuật này được gọi là 'artisans' (nghệ nhân)." },
+            { id: 24, tab: 19, sub: 2, type: "mc", question: "Question 3: They still use (3)_______ of the original techniques...", options: ["little", "some", "much", "few"], correct: "some", blankId: "box-19-2-3", answerLabel: "B. some", evidence: "They still use (3)_______ of the original techniques passed down...", translation: "Họ vẫn sử dụng một số kỹ thuật độc đáo nguyên bản được lưu truyền lại...", synonyms: "some = several / a portion of", analysis: "Lượng từ phù hợp đi cùng với danh từ đếm được số nhiều 'techniques' trong câu khẳng định, mang ý nghĩa họ vẫn lưu giữ và dùng 'một số' phương pháp làm gốm cổ." },
+            { id: 25, tab: 19, sub: 2, type: "mc", question: "Question 4: ...beauty and function which make them (4)_______.", options: ["world-famous", "worldly", "worldly", "world-weary"], correct: "world-famous", blankId: "box-19-2-4", answerLabel: "A. world-famous", evidence: "In Denby products, we can see their beauty and function which make them (4)_______.", translation: "...vẻ đẹp cùng công năng hữu dụng cái đã khiến chúng trở nên nổi tiếng thế giới.", synonyms: "world-famous = globally renowned", analysis: "Tính từ miêu tả thương hiệu Denby gốm sứ mang tầm cỡ quốc tế được công nhận rộng rãi ở nhiều quốc gia: 'world-famous' (nổi danh khắp thế giới)." },
+            { id: 26, tab: 19, sub: 2, type: "mc", question: "Question 5: Today Denby is also a (5)_________ attraction.", options: ["visitor", "traveller", "tourist", "goer"], correct: "tourist", blankId: "box-19-2-5", answerLabel: "C. tourist", evidence: "Today Denby is also a (5)_________ attraction.", translation: "Ngày nay Denby cũng là một điểm tham quan thu hút khách du lịch.", synonyms: "tourist attraction = travel destination", analysis: "Crum danh từ ghép cố định biểu thị một địa điểm du lịch tham quan nổi tiếng, thu hút dòng người tới trải nghiệm: 'tourist attraction'." },
+
+            // EXERCISE 19 - Passage 3
+            { id: 27, tab: 19, sub: 3, type: "mc", question: "Question 1: I’m fascinated (1)_________ traditional...", options: ["in", "of", "by", "with"], correct: "by", blankId: "box-19-3-1", answerLabel: "C. by", evidence: "I’m fascinated (1)_________ traditional handicrafts.", translation: "Tôi bị mê hoặc cuốn hút bởi các đồ thủ công mỹ nghệ truyền thống.", synonyms: "fascinated by = captivated by", analysis: "Cấu trúc tính từ bị động thể hiện trạng thái say mê, yêu thích đặc biệt đối với một lĩnh vực, đề tài nào đó: 'be fascinated by something'." },
+            { id: 28, tab: 19, sub: 3, type: "mc", question: "Question 2: It’s a (2)________ village not far from Ha Noi...", options: ["property", "pottery", "suburb", "painting"], correct: "pottery", blankId: "box-19-3-2", answerLabel: "B. pottery", evidence: "It’s a (2)________ village not far from Ha Noi center.", translation: "Đó là một ngôi làng gốm sứ nằm không xa trung tâm thành phố Hà Nội.", synonyms: "pottery village = ceramic craft village", analysis: "Bát Tràng nổi danh ngàn đời nay với nghề gốm sứ đặc trưng của Hà Nội, do vậy danh từ ghép chỉ bản chất của làng ở đây là 'pottery village' (làng gốm)." },
+            { id: 29, tab: 19, sub: 3, type: "mc", question: "Question 3: ...my grandparents (3)________ that workshop...", options: ["went", "set", "started", "made"], correct: "started", blankId: "box-19-3-3", answerLabel: "C. started", evidence: "In fact, my grandparents (3)________ that workshop...", translation: "Thực tế, ông bà tôi chính là những người đã bắt đầu xây dựng xưởng sản xuất đó...", synonyms: "started = established / founded", analysis: "Động từ biểu thị việc khánh thành, bắt đầu vận hành xưởng gốm từ thuở sơ khai của thế hệ trước: 'started' (bắt đầu, khởi xướng)." },
+            { id: 30, tab: 19, sub: 3, type: "mc", question: "Question 4: ...uncle and aunt (4)_______ the business...", options: ["looked after", "took care", "set up", "took over"], correct: "took over", blankId: "box-19-3-4", answerLabel: "D. took over", evidence: "...my uncle and my aunt (4)_______ the business because my grandparents are very old.", translation: "...chú và dì tôi đã tiếp quản công việc kinh doanh bởi vì ông bà tôi đã rất già.", synonyms: "took over = assumed control of", analysis: "Cụm động từ chỉ hành động chuyển giao quyền lực quản lý công ty, cơ nghiệp kinh doanh gia đình từ người lớn tuổi sang thế hệ sau: 'took over' (tiếp quản/nhận bàn giao)." },
+            { id: 31, tab: 19, sub: 3, type: "mc", question: "Question 5: ...teaches me how (5)_____ things from clay...", options: ["to make", "making", "made", "to making"], correct: "to make", blankId: "box-19-3-5", answerLabel: "A. to make", evidence: "Every time I go there, he teaches me how (5)_____ things from clay...", translation: "Mỗi lần tôi tới đó, ông lại dạy tôi cách làm ra những thứ từ đất sét...", synonyms: "how to make = the method of creating", analysis: "Cấu trúc ngữ pháp chỉ cách thức, phương pháp tiến hành một công việc cụ thể đứng sau từ nghi vấn: 'how + to-V' (cách làm cái gì)." },
+
+            // EXERCISE 19 - Passage 4
+            { id: 32, tab: 19, sub: 4, type: "mc", question: "Question 1: ...traditional (1)______ of making paper flowers.", options: ["job", "profession", "skill", "craft"], correct: "craft", blankId: "box-19-4-1", answerLabel: "D. craft", evidence: "The village is famous for its traditional (1)______ of making paper flowers.", translation: "Ngôi làng nổi tiếng với nghề thủ công truyền thống làm hoa giấy nghệ thuật.", synonyms: "traditional craft = folk trade / handicraft", analysis: "Làm hoa giấy Thanh Tiên là một nghề thủ công mỹ nghệ mang tính đặc trưng vùng miền được lưu truyền, danh từ phù hợp nhất là 'craft' (nghề thủ công)." },
+            { id: 33, tab: 19, sub: 4, type: "mc", question: "Question 2: ...flowers of different types (2)_____ lotuses...", options: ["such as", "for example", "instead of", "so that"], correct: "such as", blankId: "box-19-4-2", answerLabel: "A. such as", evidence: "... skillfully make paper flowers of different types (2)_____ lotuses, roses...", translation: "...khéo léo làm ra nhiều loại hoa giấy khác nhau ví dụ như hoa sen, hoa hồng...", synonyms: "such as = like / including", analysis: "Sử dụng từ nối giới thiệu danh sách các đối tượng minh họa cụ thể đứng sau danh từ khái quát 'different types': 'such as' (ví dụ như, như là)." },
+            { id: 34, tab: 19, sub: 4, type: "mc", question: "Question 3: ...use paper flowers (3)______ religious...", options: ["in", "for", "with", "on"], correct: "for", blankId: "box-19-4-3", answerLabel: "B. for", evidence: "People use paper flowers (3)______ religious and decoration purposes.", translation: "Mọi người sử dụng hoa giấy cho các mục đích tôn giáo thờ cúng và trang trí.", synonyms: "for purposes = intended to serve the aim of", analysis: "Giới từ chỉ mục đích sử dụng của đồ vật hướng tới một nhu cầu cụ thể nào đó: 'for + purposes' (phục vụ cho mục đích gì)." },
+            { id: 35, tab: 19, sub: 4, type: "mc", question: "Question 4: ...additional (4)______ of income...", options: ["source", "way", "means", "method"], correct: "source", blankId: "box-19-4-4", answerLabel: "A. source", evidence: "Making paper flowers not only provides an additional (4)______ of income...", translation: "Làm hoa giấy không chỉ cung cấp một nguồn thu nhập bổ sung...", synonyms: "source of income = livelihood provider", analysis: "Cụm danh từ ghép cố định biểu thị nguồn tiền, nguồn tài chính kiếm được từ hoạt động sản xuất thương mại: 'source of income' (nguồn thu nhập)." },
+            { id: 36, tab: 19, sub: 4, type: "mc", question: "Question 5: ...is an art (5)______ has been revived...", options: ["who", "whom", "that", "where"], correct: "that", blankId: "box-19-4-5", answerLabel: "C. that", evidence: "...but also is an art (5)______ has been revived by passionate local artisans.", translation: "...nhưng đồng thời cũng là một môn nghệ thuật cái mà đã được khôi phục sinh khí bởi nghệ nhân.", synonyms: "that = which / representing the art", analysis: "Đại từ quan hệ thay thế làm chủ ngữ cho tiền từ chỉ sự vật trừu tượng 'an art' trong mệnh đề quan hệ xác định, chọn 'that'." },
+
+            // EXERCISE 20 - Passage 1 (Reading Comprehension)
+            { id: 37, tab: 20, sub: 1, type: "mc", question: "Question 1: What can be the best title for the passage?", options: ["\"Traditional Pottery Techniques in Vietnam\"", "\"Bau Truc: A Unique Pottery Village\"", "\"The Art of Clay Collection\"", "\"Craftsmanship in Ninh Thuan\""], correct: "\"Bau Truc: A Unique Pottery Village\"", blankId: null, answerLabel: "B. \"Bau Truc: A Unique Pottery Village\"", evidence: "Toàn bài nói về đặc tính độc đáo của gốm Bàu Trúc từ khâu thu hoạch đất sét đến cách tạo hình không dùng bàn xoay.", translation: "Bàu Trúc: Một ngôi làng gốm độc nhất vô nhị.", synonyms: "unique = distinctive / one-of-a-kind", analysis: "Bài đọc tập trung phác họa nét độc đáo đặc thù vô song của quy trình kỹ nghệ nặn gốm tại làng Bàu Trúc (không dùng bàn xoay). Do đó tiêu đề B là hợp lý nhất." },
+            { id: 38, tab: 20, sub: 1, type: "mc", question: "Question 2: What does the word \"They\" in the passage refer to?", options: ["People in Bau Truc pottery village", "Cites in Bau Truc pottery village", "Items in Bau Truc pottery village", "Rivers in Bau Truc pottery village"], correct: "People in Bau Truc pottery village", blankId: null, answerLabel: "A. People in Bau Truc pottery village", evidence: "Currently, people in Bau Truc pottery village still make pottery items in the traditional way. They do not use...", translation: "Hiện nay, người dân làng gốm Bàu Trúc vẫn sản xuất gốm truyền thống. Họ không dùng bàn xoay...", synonyms: "They = the local potters / residents", analysis: "Đại từ chủ ngữ 'They' ở đầu câu hai dùng để quy chiếu thay thế cho cụm danh từ chủ thể người đứng ngay trước đó là 'people in Bau Truc...'" },
+            { id: 39, tab: 20, sub: 1, type: "mc", question: "Question 3: What does the word \"silky\" in the passage mostly mean?", options: ["the pottery items", "the river where clay is collected", "the craftsmen's hands", "the texture of the clay"], correct: "the texture of the clay", blankId: null, answerLabel: "D. the texture of the clay", evidence: "From this step, silky clay block initially gradually forms a smooth rounded...", translation: "Từ công đoạn này, khối đất sét mềm mịn ban đầu dần hình thành những khối rỗng tròn...", synonyms: "silky = smooth / soft texture", analysis: "Tính từ 'silky' (như tơ lụa) dùng để đặc tả trạng thái, kết cấu mịn màng, dẻo dai tuyệt vời của khối đất sét đặc thù vùng Bàu Trúc sau khi nhào nặn pha cát." },
+            { id: 40, tab: 20, sub: 1, type: "mc", question: "Question 4: What do the designs of Bau Truc pottery reflect?", options: ["religious symbols", "abstract patterns", "daily life of local people", "natural scenery"], correct: "daily life of local people", blankId: null, answerLabel: "C. daily life of local people", evidence: "...featuring the daily life of Bau Truc's people.", translation: "...mô tả khắc hoạt cuộc sống thường nhật của con người làng Bàu Trúc.", synonyms: "daily life = everyday activities / lifestyle", analysis: "Câu cuối của bài đọc ghi rõ các họa tiết vẽ tay hoặc trang trí trên gốm Bàu Trúc phác họa 'the daily life of Bau Truc's people' (đời sống sinh hoạt thường nhật của người dân nơi đây)." },
+            { id: 41, tab: 20, sub: 1, type: "mc", question: "Question 5: Which of the following is NOT true according to the passage?", options: ["Clay is collected from the Quao River once a year.", "Bau Truc pottery items are made from clay mixed with sand.", "Craftsmen use a potter's wheel to shape the products.", "The pottery is decorated with seashells and snails."], correct: "Craftsmen use a potter's wheel to shape the products.", blankId: null, answerLabel: "C. Craftsmen use a potter's wheel...", evidence: "They do not use the wheel but the craftsmen have to turn around...", translation: "Họ không sử dụng bàn xoay mà người nghệ nhân phải tự mình xoay vòng quanh sản phẩm...", synonyms: "do not use wheel = wheel-less method", analysis: "Phương án C khẳng định nghệ nhân dùng bàn xoay (potter's wheel) để tạo hình gốm là hoàn toàn sai với thực tế văn bản viết 'They do not use the wheel'." },
+
+            // EXERCISE 20 - Passage 2
+            { id: 42, tab: 20, sub: 2, type: "mc", question: "Question 1: What is the main idea of the passage?", options: ["The history of Bat Trang village", "The variety of ceramic products in Bat Trang", "A field trip to Bat Trang village", "The tradition of pottery-making in Bat Trang"], correct: "A field trip to Bat Trang village", blankId: null, answerLabel: "C. A field trip to Bat Trang village", evidence: "Toàn bài là lời kể trình bày tường thuật diễn biến một chuyến đi trải nghiệm thực tế (field trip) của lớp học tiếng Anh tới Bát Tràng.", translation: "Chuyến đi thực hành thực tế của học sinh tới làng Bát Tràng.", synonyms: "field trip = study tour / educational excursion", analysis: "Nội dung bài viết xuyên suốt mô tả hoạt động tham quan, làm gốm thực tế của lớp học tác giả tại Bát Tràng, do đó đại ý chính của bài là 'A field trip to Bat Trang village'." },
+            { id: 43, tab: 20, sub: 2, type: "mc", question: "Question 2: The word “astonished” in the passage is closest in meaning to _______.", options: ["surprised", "bored", "confused", "excited"], correct: "surprised", blankId: null, answerLabel: "A. surprised", evidence: "When we got there, we were all astonished by a variety of ceramic products...", translation: "Khi chúng tôi tới đó, tất cả đều ngạc nhiên sửng sốt trước sự phong phú của sản phẩm...", synonyms: "astonished = surprised / amazed", analysis: "Tính từ 'astonished' diễn tả trạng thái ngỡ ngàng, kinh ngạc tột độ trước một cảnh tượng đặc biệt, tương đương hoàn hảo với 'surprised' (ngạc nhiên)." },
+            { id: 44, tab: 20, sub: 2, type: "mc", question: "Question 3: What did the local people teach the students at Bat Trang Porcelain and Pottery Market?", options: ["How to buy souvenirs", "How to make pottery products", "How to speak the local language", "How to cook traditional food"], correct: "How to make pottery products", blankId: null, answerLabel: "B. How to make pottery products", evidence: "The local people instructed us to make pottery products by ourselves...", translation: "Người dân địa phương đã trực tiếp hướng dẫn chúng tôi cách tự tay nặn các sản phẩm gốm...", synonyms: "instructed to make = guided on producing", analysis: "Đoạn 3 ghi nhận trải nghiệm học sinh được các bác nghệ nhân chỉ dạy nặn gốm tại chỗ: 'instructed us to make pottery products by ourselves'." },
+            { id: 45, tab: 20, sub: 2, type: "mc", question: "Question 4: According to the passage, where did the students receive small ceramic key chains?", options: ["At the ceramic stores", "At the buffalo tour", "At the pottery market", "At the village entrance"], correct: "At the pottery market", blankId: null, answerLabel: "C. At the pottery market", evidence: "...our teacher took us to Bat Trang Porcelain and Pottery Market... Before we left, the locals gave us small ceramic key chains...", translation: "...giáo viên đưa chúng tôi tới Chợ Gốm Bát Tràng... Trước khi ra về người dân địa phương đã tặng cho móc khóa gốm...", synonyms: "market = trading bazaar", analysis: "Món quà lưu niệm móc khóa xinh xắn được trao tặng vào cuối chuyến đi khi học sinh đang trải nghiệm tại địa điểm Chợ gốm ('Bat Trang Porcelain and Pottery Market')." },
+            { id: 46, tab: 20, sub: 2, type: "mc", question: "Question 5: According to the passage, which of the following sentences is TRUE?", options: ["The buffalo tour was the most interesting part of the trip.", "Pottery-making skills in Bat Trang are a recent development.", "The locals gave the students ceramic key chains as souvenirs.", "The village of Bat Trang is located near the Red River."], correct: "The locals gave the students ceramic key chains as souvenirs.", blankId: null, answerLabel: "C. The locals gave the students...", evidence: "Before we left, the locals gave us small ceramic key chains as souvenirs.", translation: "Trước khi chúng tôi ra về, người dân bản địa đã tặng những chiếc móc khóa gốm sứ nhỏ làm quà lưu niệm.", synonyms: "souvenirs = keepsakes", analysis: "Sự thật duy nhất được nêu rõ trong bài đọc là việc học sinh nhận được các móc khóa gốm lưu niệm từ người dân địa phương trước khi ra về." },
+
+            // EXERCISE 20 - Passage 3
+            { id: 47, tab: 20, sub: 3, type: "mc", question: "Question 1: The themes of Dong Ho paintings are about __________", options: ["landscapes", "weddings", "various aspects of life", "animals and flowers"], correct: "various aspects of life", blankId: null, answerLabel: "C. various aspects of life", evidence: "...from daily life paintings to landscape paintings shown in a set...", translation: "...từ các bức họa vẽ cảnh sinh hoạt đời sống hàng ngày đến tranh phong cảnh thiên nhiên...", synonyms: "various aspects of life = diverse life scenes", analysis: "Tranh Đông Hồ đa dạng thể loại mô tả nhiều khía cạnh từ đời sống, lễ hội cưới hỏi đến cỏ cây chim thú, chung quy lại là phản ánh các khía cạnh khác nhau của đời sống con người." },
+            { id: 48, tab: 20, sub: 3, type: "mc", question: "Question 2: In order to make Dong Ho paintings, we need seashell powder paint, the poonah-paper and _________", options: ["proper colors", "water", "markets", "woodblocks"], correct: "proper colors", blankId: null, answerLabel: "A. proper colors", evidence: "...learn how to print the paper with proper colors. At seven, he was able to draw...", translation: "...học cách in mực lên giấy dó với các gam màu phù hợp.", synonyms: "proper colors = appropriate pigments / paints", analysis: "Đoạn 3 đề cập đến sự kết hợp chất liệu tranh Đông Hồ gồm màu bột vỏ sò điệp ('seashell powder paint'), giấy dó ('poonah-paper') và in màu phù hợp ('proper colors')." },
+            { id: 49, tab: 20, sub: 3, type: "mc", question: "Question 3: From paragraph 3, we can infer that when Mr. Sam was very young, he mostly helped his parents by ____", options: ["applying the woodblocks with proper paints and pressing them on sheets of paper", "applying seashell powder to make various paints for painting making", "drawing with a pen and using proper paints to make many copies of paintings", "collecting and taking the paintings to the market for sale"], correct: "applying the woodblocks with proper paints and pressing them on sheets of paper", blankId: null, answerLabel: "A. applying the woodblocks...", evidence: "At five, he could help his father apply the Dong Ho paintings, and learn how to print...", translation: "Lên 5 tuổi, cậu bé đã có thể giúp bố bồi tranh và học cách in màu lên mặt giấy.", synonyms: "print = press woodblocks on paper", analysis: "Chi tiết 'print the paper' chính là hoạt động quét mực màu lên mộc bản gỗ rồi ấn áp xuống các tờ giấy dó thủ công để tạo hình tranh sắc nét." },
+            { id: 50, tab: 20, sub: 3, type: "mc", question: "Question 4: All of the following can be inferred about the artisan - Mr. Sam – EXCEPT that __________", options: ["he is popular in the village", "he could paint when he was three", "he keeps a collection of Dong Ho paintings in his house", "the local authorities tried to revive the traditional craft"], correct: "he could paint when he was three", blankId: null, answerLabel: "B. he could paint when he was three", evidence: "When he was three years old, he was instructed in the craft... At seven, he was able to draw...", translation: "Lên ba tuổi, cụ được bố dạy lý thuyết chỉ dẫn làm tranh Đông Hồ. Phải đến lên bảy tuổi cụ mới có thể vẽ thành thục.", synonyms: "instructed = taught / introduced to", analysis: "Lúc 3 tuổi, cụ Nguyễn Hữu Sâm mới chỉ được hướng dẫn lý thuyết thô sơ ('instructed'), chứ chưa thể tự tay vẽ được cho đến năm 7 tuổi." },
+            { id: 51, tab: 20, sub: 3, type: "mc", question: "Question 5: In the writers’ opinions, the future of Dong Ho paintings is__________.", options: ["international", "concerning", "optimistic", "negative"], correct: "optimistic", blankId: null, answerLabel: "C. optimistic", evidence: "Dong Ho paintings have been available in many parts of the world such as Japan, France, Germany...", translation: "Tranh Đông Hồ hiện đã có mặt phân phối rộng rãi tại nhiều quốc gia trên thế giới như Nhật Bản, Pháp, Đức...", synonyms: "optimistic = promising / bright / hopeful", analysis: "Nhờ công lao khôi phục của cụ Sâm và nỗ lực bảo tồn, tranh Đông Hồ đã xuất khẩu đi muôn nơi trên thị trường quốc tế, biểu thị một tương lai vô cùng tươi sáng, tràn đầy hy vọng." },
+
+            // EXERCISE 20 - Passage 4
+            { id: 52, tab: 20, sub: 4, type: "mc", question: "Question 1: What can be the best title for the passage?", options: ["The Art of Making Com in Vong Village", "The Cultural Significance of Com in Ha Noi", "Vong Village: Home of Viet Nam's Famous Com", "The History of Ha Noi's Speciality Food: Com"], correct: "The Art of Making Com in Vong Village", blankId: null, answerLabel: "A. The Art of Making Com in Vong Village", evidence: "Bài đọc tập trung vào quy trình sản xuất com và cách các nghệ nhân gìn giữ công thức làm com truyền thống.", translation: "Nghệ thuật làm cốm tại Làng Vòng.", synonyms: "art of making = craftsmanship process", analysis: "Nội dung bài viết xoáy sâu khắc họa quy trình chế biến cốm tinh xảo nhiều bước ('series of steps') và nghệ thuật lưu truyền bí kíp của người dân làng Vòng, do đó tiêu đề A lột tả trọn vẹn nhất." },
+            { id: 53, tab: 20, sub: 4, type: "mc", question: "Question 2: What does the word “them” in the passage refer to?", options: ["techniques", "artisans", "steps", "com"], correct: "techniques", blankId: null, answerLabel: "A. techniques", evidence: "They preserve the techniques by passing them down to their sons.", translation: "Họ bảo vệ các bí kíp công nghệ bằng cách truyền đạt lại chúng cho con trai.", synonyms: "them = the secret methods", analysis: "Đại từ tân ngữ số nhiều 'them' đóng vai trò thay thế quy chiếu cho danh từ chỉ vật thể số nhiều đứng trước nó là 'the techniques' (các kỹ thuật làm cốm cổ truyền)." },
+            { id: 54, tab: 20, sub: 4, type: "mc", question: "Question 3: What does the word “speciality” in the passage mostly mean?", options: ["A particular skill or expertise.", "A unique or distinctive taste or flavour.", "A specialty store or shop selling specific items.", "A type of food or product that is unique to a certain region."], correct: "A type of food or product that is unique to a certain region.", blankId: null, answerLabel: "D. A type of food or product that is unique...", evidence: "Vong, a small village in Ha Noi, is famous for a speciality food: com...", translation: "Vòng, một ngôi làng nhỏ ở Hà Nội, nổi danh với một món ăn đặc sản: cốm...", synonyms: "speciality = unique regional delicacy", analysis: "Trong bối cảnh văn hóa ẩm thực địa phương, 'speciality' (đặc sản) chỉ một loại sản phẩm thực phẩm đặc thù, thơm ngon độc nhất gắn liền với danh tiếng của một vùng đất cụ thể." },
+            { id: 55, tab: 20, sub: 4, type: "mc", question: "Question 4: What is done to the final product of com to preserve its fragrance?", options: ["It is stored in plastic containers", "It is wrapped in two layers of leaves", "It is sprayed with artificial fragrance", "It is left uncovered"], correct: "It is wrapped in two layers of leaves", blankId: null, answerLabel: "B. It is wrapped in two layers of leaves", evidence: "They wrap the final product in two layers of leaves to preserve its fragrance...", translation: "Họ gói thành phẩm cuối cùng trong hai lớp lá để bảo toàn hương thơm tinh khiết của cốm...", synonyms: "wrapped in leaves = packaged with natural foliage", analysis: "Dữ liệu bài đọc chỉ rõ hành động bảo vệ hương thơm tự nhiên của cốm bằng cách bọc kỹ lưỡng cốm thô trong hai lớp lá sen tự nhiên: 'wrap the final product in two layers of leaves'." },
+            { id: 56, tab: 20, sub: 4, type: "mc", question: "Question 5: Which of the following is NOT true according to the passage?", options: ["Vong is a small village located in Ha Noi.", "Com Lang Vong is famous as a specialty of Ha Noi in the autumn.", "Artisans pass down techniques for making com to their sons.", "The process of making com has entirely transitioned to using machines."], correct: "The process of making com has entirely transitioned to using machines.", blankId: null, answerLabel: "D. The process of making com has entirely...", evidence: "...but now they use machines for some steps to shorten the process.", translation: "...nhưng hiện nay họ chỉ sử dụng máy móc ở một số công đoạn nhất định để rút ngắn quy trình.", synonyms: "machines for some steps = partial automation", analysis: "Phương án D khẳng định quy trình làm cốm đã hoàn toàn chuyển giao 100% cho máy móc là sai sự thật, văn bản ghi họ chỉ tự động hóa ở một vài công đoạn ('use machines for some steps')." },
+
+            // EXERCISE 21 - Passage 1
+            { id: 57, tab: 21, sub: 1, type: "select", question: "Blank (1): ...situated near Hanoi, (1)_____", options: ["A", "B", "C", "D"], correct: "D", blankId: "box-21-1-1", answerLabel: "D. have nurtured this tradition for centuries", evidence: "Villages like Quat Dong, situated near Hanoi, (1) [have nurtured this tradition for centuries].", translation: "Những làng nghề như Quất Động nằm ở ngoại thành Hà Nội, đã nuôi dưỡng truyền thống thêu thùa này qua hàng trăm năm.", synonyms: "D = have nurtured this tradition for centuries", analysis: "Vị trí ô trống bổ trợ ý cho chủ ngữ chính 'Villages like Quat Dong'. Động từ chính chia ở thời hiện tại hoàn thành dạng số nhiều phù hợp nhất để gắn kết là phương án D." },
+            { id: 58, tab: 21, sub: 1, type: "select", question: "Blank (2): Using silk or cotton threads, (2)_____", options: ["A", "B", "C", "D"], correct: "B", blankId: "box-21-1-2", answerLabel: "B. they meticulously create intricate patterns...", evidence: "Using silk or cotton threads, (2) [they meticulously create intricate patterns and motifs...].", translation: "Sử dụng những sợi chỉ tơ tằm hay sợi bông, các nghệ nhân tạo ra một cách tỉ mỉ các hoa văn, họa tiết tinh xảo lấy cảm hứng từ thiên nhiên.", synonyms: "B = they meticulously create intricate patterns", analysis: "Vế trước bắt đầu bằng cụm phân từ 'Using...', do vậy chủ ngữ chính đứng sau dấu phẩy làm hành động trực tiếp sử dụng sợi chỉ thêu này phải là con người 'they' (các nghệ nhân thêu), tức chọn B." },
+            { id: 59, tab: 21, sub: 1, type: "select", question: "Blank (3): Beyond their aesthetic appeal, (3)_____", options: ["A", "B", "C", "D"], correct: "C", blankId: "box-21-1-3", answerLabel: "C. Vietnamese embroidery carries cultural significance", evidence: "Beyond their aesthetic appeal, (3) [Vietnamese embroidery carries cultural significance].", translation: "Vượt lên trên cả sức hấp dẫn về mặt thẩm mỹ, thêu thùa Việt Nam còn chứa đựng những ý nghĩa văn hóa vô cùng sâu sắc.", synonyms: "C = Vietnamese embroidery carries cultural significance", analysis: "Câu tiếp theo liền kề giải thích chi tiết ý nghĩa văn hóa: 'Traditional garments adorned...'. Do đó, câu C khái quát hóa luận điểm này là sự ghép nối logic nhất." },
+            { id: 60, tab: 21, sub: 1, type: "select", question: "Blank (4): ...cultural heritage. (4)_____ , embroidery has also found...", options: ["A", "B", "C", "D"], correct: "A", blankId: "box-21-1-4", answerLabel: "A. In contemporary times, while the traditional...", evidence: "...cultural heritage. (4) [In contemporary times, while the traditional motifs continue to inspire], embroidery has also...", translation: "Trong thời đại ngày nay, dù các mô-típ truyền thống vẫn tiếp tục truyền cảm hứng, thêu thùa cũng đã len lỏi vào thời trang hiện đại.", synonyms: "A = In contemporary times, while the traditional motifs...", analysis: "Vế sau chứa trạng từ nối 'also found its way onto modern clothing' (cũng len lỏi vào trang phục hiện đại). Câu chuyển tiếp đối chiếu giữa cổ truyền và hiện đại hoàn hảo nhất là câu A." },
+
+            // EXERCISE 21 - Passage 2
+            { id: 61, tab: 21, sub: 2, type: "select", question: "Blank (1): ...communities play an important role... (1)_____ and activities...", options: ["A", "B", "C", "D"], correct: "C", blankId: "box-21-2-1", answerLabel: "C. Local community groups often organize events", evidence: "local communities play an important role... (1) [Local community groups often organize events] and activities that bring...", translation: "Cộng đồng địa phương đóng vai trò thiết yếu... Các nhóm cộng đồng thường tổ chức các sự kiện và hoạt động gắn kết mọi người.", synonyms: "C = Local community groups often organize events", analysis: "Vị trí ô trống cần một mệnh đề chính liên kết đồng đẳng với cụm danh từ 'and activities that...' ở phía sau. Do đó, câu C đưa ra hành động 'organize events' (tổ chức sự kiện) là tương thích." },
+            { id: 62, tab: 21, sub: 2, type: "select", question: "Blank (2): Community centers are common places (2)_____ , such as sports...", options: ["A", "B", "C", "D"], correct: "A", blankId: "box-21-2-2", answerLabel: "A. where people can join different classes...", evidence: "Community centers are common places (2) [where people can join different classes and activities], such as sports...", translation: "Trung tâm cộng đồng là những địa điểm phổ biến nơi mọi người có thể tham gia các lớp học và hoạt động khác nhau...", synonyms: "A = where people can join different classes and activities", analysis: "Đứng sau cụm danh từ chỉ địa điểm 'common places' là mệnh đề quan hệ trạng từ chỉ nơi chốn bổ trợ ý nghĩa, do đó chọn câu A với cấu trúc bắt đầu bằng trạng từ quan hệ 'where'." },
+            { id: 63, tab: 21, sub: 2, type: "select", question: "Blank (3): ...By participating in these activities, (3)_____.", options: ["A", "B", "C", "D"], correct: "D", blankId: "box-21-2-3", answerLabel: "D. people can contribute to their community...", evidence: "By participating in these activities, (3) [people can contribute to their community and make a positive impact].", translation: "Bằng việc nhiệt tình tham gia các hoạt động này, người dân có thể đóng góp xây dựng cho cộng đồng và tạo ra tầm ảnh hưởng tích cực.", synonyms: "D = people can contribute to their community and make a positive impact", analysis: "Cấu trúc trạng ngữ chỉ phương thức 'By participating in...' (Bằng cách tham gia...) đòi hỏi mệnh đề sau chỉ ra kết quả, lợi ích trực tiếp đạt được đối với con người, tương ứng hoàn hảo là câu D." },
+            { id: 64, tab: 21, sub: 2, type: "select", question: "Blank (4): ...positive impact. (4)_____ . When residents support local...", options: ["A", "B", "C", "D"], correct: "B", blankId: "box-21-2-4", answerLabel: "B. Local businesses also benefit from a strong community", evidence: "(4) [Local businesses also benefit from a strong community]. When residents support local shops...", translation: "Các doanh nghiệp địa phương cũng được hưởng lợi từ một cộng đồng vững mạnh. Khi cư dân ủng hộ các cửa hàng...", synonyms: "B = Local businesses also benefit from a strong community", analysis: "Câu tiếp theo liền kề mô tả việc 'cư dân ủng hộ các cửa hàng và nhà hàng địa phương'. Đây là minh chứng cụ thể cho luận điểm kinh tế được giới thiệu khái quát ở câu B." }
+        ];
+
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+        function triggerAudioChime(type) {
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            if (type === 'correct') {
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(523.25, audioCtx.currentTime); // C5
+                osc.frequency.setValueAtTime(659.25, audioCtx.currentTime + 0.08); // E5
+                gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.25);
+            } else {
+                // Tiếng sai trầm ấm 0.1 giây siêu ngắn chuẩn mực không mỏi mệt
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(130.00, audioCtx.currentTime); 
+                gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.10);
+            }
+        }
+
+        let timerSeconds = 1500; 
+        let timerInterval = null;
+        let isTimerRunning = false;
+        let answeredTracker = {};
+        const totalQuestions = quizMasterData.length;
+
+        function toggleTimerRunningState() {
+            const btn = document.getElementById('timer-btn');
+            const clock = document.getElementById('timer-clock');
+
+            if (isTimerRunning) {
+                clearInterval(timerInterval);
+                btn.innerText = "TIẾP TỤC LÀM BÀI";
+                isTimerRunning = false;
+            } else {
+                btn.innerText = "TẠM DỪNG";
+                isTimerRunning = true;
+                timerInterval = setInterval(() => {
+                    timerSeconds--;
+                    let mins = Math.floor(timerSeconds / 60);
+                    let secs = timerSeconds % 60;
+                    clock.innerText = `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+                    if (timerSeconds <= 0) {
+                        clearInterval(timerInterval);
+                        isTimerRunning = false;
+                        btn.disabled = true;
+                        btn.innerText = "HẾT GIỜ";
+                    }
+                }, 1000);
+            }
+        }
+
+        function switchMainExercise(tabId) {
+            // Toggle main tab active styling
+            document.querySelectorAll('.tab-pill-btn').forEach(btn => btn.classList.remove('active'));
+            document.getElementById(`tab-pill-${tabId}`).classList.add('active');
+
+            // Hide all left and right pane workspaces, show selected
+            document.querySelectorAll('.left-pane').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.right-pane').forEach(el => el.classList.remove('active'));
+
+            document.getElementById(`left-ex-${tabId}`).classList.add('active');
+            document.getElementById(`right-ex-${tabId}`).classList.add('active');
+
+            // Reset sub-passage selection automatically to 1
+            switchSubPassage(tabId, 1);
+        }
+
+        function switchSubPassage(tabId, subIndex) {
+            // Update secondary tab active state
+            const leftPane = document.getElementById(`left-ex-${tabId}`);
+            leftPane.querySelectorAll('.sub-pill-btn').forEach((btn, idx) => {
+                if (idx + 1 === subIndex) btn.classList.add('active');
+                else btn.classList.remove('active');
+            });
+
+            // Display selected passage card only
+            leftPane.querySelectorAll('.white-rounded-card').forEach((card, idx) => {
+                if (idx + 1 === subIndex) card.style.display = 'block';
+                else card.style.display = 'none';
+            });
+
+            // Display selected right-side question cards only
+            const rightPane = document.getElementById(`right-ex-${tabId}`);
+            rightPane.querySelectorAll('.white-rounded-card').forEach(card => {
+                if (parseInt(card.dataset.sub) === subIndex) card.style.display = 'block';
+                else card.style.display = 'none';
+            });
+        }
+
+        function toggleTranslation(boxId) {
+            const box = document.getElementById(boxId);
+            box.style.display = (box.style.display === 'block') ? 'none' : 'block';
+        }
+
+        // Auto-scrolling and glowing evidence in left text paragraph
+        function locateEvidenceText(targetCardId, blankId) {
+            if (blankId) {
+                const blankElement = document.getElementById(blankId);
+                if (blankElement) {
+                    blankElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    blankElement.style.outline = "4px solid var(--primary-pink)";
+                    setTimeout(() => { blankElement.style.outline = "none"; }, 1500);
+                }
+            } else {
+                const card = document.getElementById(targetCardId);
+                if (card) {
+                    card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    card.style.transition = "border-color 0.4s ease";
+                    card.style.borderColor = "var(--primary-pink)";
+                    setTimeout(() => { card.style.borderColor = "#E5E7EB"; }, 1500);
+                }
+            }
+        }
+
+        function verifyUserSelection(qId, selectedOpt, clickedBtn, correctOpt, blankId) {
+            const card = document.getElementById(`q-card-id-${qId}`);
+            const optionsGroup = card.querySelector('.options-list-stack');
+
+            if (optionsGroup.dataset.resolved === "true") return;
+            optionsGroup.dataset.resolved = "true";
+
+            answeredTracker[qId] = (selectedOpt === correctOpt);
+
+            // Fill text blank inside the left passage card in real-time matching image_6f9ac0.jpg!
+            if (blankId) {
+                const targetBlank = document.getElementById(blankId);
+                if (targetBlank) {
+                    targetBlank.innerText = selectedOpt;
+                    if (selectedOpt === correctOpt) {
+                        targetBlank.className = "blank-interactive-box filled-correct";
+                    } else {
+                        targetBlank.className = "blank-interactive-box filled-wrong";
+                    }
+                }
+            }
+
+            // Highlighting options
+            const allButtons = optionsGroup.querySelectorAll('.option-item-button');
+            if (selectedOpt === correctOpt) {
+                clickedBtn.classList.add('correct-choice');
+                triggerAudioChime('correct');
+                triggerConfettiBurst();
+            } else {
+                clickedBtn.classList.add('wrong-choice');
+                triggerAudioChime('wrong');
+                allButtons.forEach(btn => {
+                    if (btn.dataset.variant === correctOpt) btn.classList.add('correct-choice');
+                });
+            }
+
+            // Expose detailed educational breakdown block
+            document.getElementById(`exp-id-${qId}`).style.display = "block";
+        }
+
+        function generateInterfaceCards() {
+            quizMasterData.forEach(item => {
+                const rightZone = document.getElementById(`right-ex-${item.tab}`);
+                if (!rightZone) return;
+
+                const card = document.createElement('div');
+                card.className = 'white-rounded-card';
+                card.id = `q-card-id-${item.id}`;
+                card.dataset.sub = item.sub;
+
+                // Creating header metadata row
+                const meta = document.createElement('div');
+                meta.className = 'question-meta-header';
+                meta.innerHTML = `
+                    <span class="source-exercise-badge">Ex ${item.tab}</span>
+                    <span class="question-number-title">${item.question.split(':')[0]}:</span>
+                `;
+                card.appendChild(meta);
+
+                // Body content of the question
+                const bodyText = document.createElement('div');
+                bodyText.className = 'question-header';
+                bodyText.style.fontSize = "16px";
+                bodyText.style.fontWeight = "700";
+                bodyText.style.marginBottom = "14px";
+                bodyText.innerText = item.question.substring(item.question.indexOf(':') + 1).trim();
+                card.appendChild(bodyText);
+
+                // Vertical stack of answers
+                const stack = document.createElement('div');
+                stack.className = 'options-list-stack';
+                item.options.forEach(opt => {
+                    const btn = document.createElement('button');
+                    btn.className = 'option-item-button';
+                    btn.innerText = opt;
+                    btn.dataset.variant = opt;
+                    btn.onclick = () => verifyUserSelection(item.id, opt, btn, item.correct, item.blankId);
+                    stack.appendChild(btn);
+                });
+                card.appendChild(stack);
+
+                // Box for academic 4-step explanation matching yellow design of image_6f9ac0.jpg
+                const expBox = document.createElement('div');
+                expBox.className = 'detail-explanation-box';
+                expBox.id = `exp-id-${item.id}`;
+                
+                // Formulate target highlight block locator parameters
+                const passageCardId = `card-ex${item.tab}-p${item.sub}`;
+
+                expBox.innerHTML = `
+                    <div class="exp-row-item">🎓 <b>LỜI GIẢI CHI TIẾT:</b></div>
+                    <div class="exp-row-item"><span class="exp-bullet-tag">1, ĐÁP ÁN ĐÚNG:</span> ${item.answerLabel}</div>
+                    <div class="exp-row-item"><span class="exp-bullet-tag">2, ĐOẠN DẪN CHỨNG:</span> <span style="font-weight:700;">"${item.evidence}"</span></div>
+                    <div class="exp-row-item"><span class="exp-bullet-tag">3, DỊCH NGHĨA DẪN CHỨNG:</span> <span style="font-style:italic;">${item.translation}</span></div>
+                    <div class="exp-row-item"><span class="exp-bullet-tag">4, PHÂN TÍCH CHUYÊN SÂU:</span> <span style="color:#D35400; font-weight:700;">${item.synonyms}</span> — ${item.analysis}</div>
+                    <button class="evidence-locator-trigger" onclick="locateEvidenceText('${passageCardId}', '${item.blankId}')">🎯 Vị trí dẫn chứng trong văn bản</button>
+                `;
+                card.appendChild(expBox);
+                rightZone.appendChild(card);
+            });
+        }
+
+        function submitEntireAssessment() {
+            const totalCorrect = Object.values(answeredTracker).filter(Boolean).length;
+            
+            // Build temporary custom alert box for feedback instead of generic alert()
+            const resultDialog = document.createElement('div');
+            resultDialog.style.position = 'fixed';
+            resultDialog.style.top = '0';
+            resultDialog.style.left = '0';
+            resultDialog.style.width = '100%';
+            resultDialog.style.height = '100%';
+            resultDialog.style.backgroundColor = 'rgba(0,0,0,0.6)';
+            resultDialog.style.display = 'flex';
+            resultDialog.style.justifyContent = 'center';
+            resultDialog.style.alignItems = 'center';
+            resultDialog.style.zIndex = '999';
+
+            let comment = "";
+            if (totalCorrect === totalQuestions) {
+                comment = "🌟 XUẤT SẮC ĐẠT ĐIỂM TỐI ĐA! Năng lực phân tích học thuật của con đã đạt chuẩn mực IELTS 9.0 Reading. Cô Lê Hằng chúc mừng con nhé!";
+            } else if (totalCorrect >= totalQuestions * 0.75) {
+                comment = "🎉 KẾT QUẢ RẤT TUYỆT VỜI! Con có vốn từ vựng học thuật cực kỳ vững vàng. Rà soát kỹ các ô màu vàng để hoàn thiện hơn nữa nhé!";
+            } else {
+                comment = "💪 CỐ GẮNG LÊN CON NHÉ! Hãy đọc thật kỹ nội dung giải thích chi tiết dưới mỗi câu hỏi để tích lũy thêm mẹo làm bài nha.";
+            }
+
+            resultDialog.innerHTML = `
+                <div style="background: white; border-radius: 30px; border: 6px solid #8854C0; padding: 40px; text-align: center; max-width: 500px; width: 90%;">
+                    <h2 style="color: #8854C0; font-size: 26px; margin-bottom: 15px;">📊 KẾT QUẢ LÀM BÀI 📊</h2>
+                    <p style="font-weight: bold; font-size: 16px; color: #555;">TỔNG SỐ CÂU TRẢ LỜI ĐÚNG:</p>
+                    <div style="font-size: 64px; font-weight: bold; color: var(--primary-pink); margin: 15px 0;">${totalCorrect} / ${totalQuestions}</div>
+                    <p style="color: #444; font-size: 15px; line-height: 1.6; margin-bottom: 25px;">${comment}</p>
+                    <button id="close-modal-btn" style="background: var(--primary-teal); color: white; border: none; padding: 12px 30px; border-radius: 20px; font-weight: bold; font-size: 15px; cursor: pointer;">Xem Lại Chi Tiết Lời Giải</button>
+                </div>
+            `;
+            document.body.appendChild(resultDialog);
+
+            document.getElementById('close-modal-btn').onclick = () => {
+                document.body.removeChild(resultDialog);
+            };
+
+            if (totalCorrect >= totalQuestions * 0.5) triggerConfettiBurst();
+        }
+
+        const canvas = document.getElementById("confetti-canvas");
+        const ctx = canvas.getContext("2d");
+        let particles = [];
+        let allowRegen = false; // Flag controlling continuous generation of new particles
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener("resize", resizeCanvas);
+
+        function triggerConfettiBurst() {
+            resizeCanvas();
+            particles = []; // Clear array before run to save browser memory
+            allowRegen = true;
+
+            // Generate initial batch of falling particles
+            for (let i = 0; i < 100; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height - canvas.height,
+                    r: Math.random() * 6 + 4,
+                    d: Math.random() * canvas.height,
+                    color: `hsl(${Math.random() * 360}, 95%, 65%)`,
+                    tilt: Math.random() * 10 - 5,
+                    tiltAngleIncremental: Math.random() * 0.07 + 0.02,
+                    tiltAngle: 0
+                });
+            }
+
+            // SHUTS DOWN NEW PARTICLE GENERATION AFTER EXACTLY 1 SECOND
+            // Resolves the flying paper overlap conflict shown in image_6f0f1e.jpg & image_6f877d.jpg
+            setTimeout(() => {
+                allowRegen = false;
+            }, 1000);
+        }
+
+        function animLoop() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            for (let i = particles.length - 1; i >= 0; i--) {
+                let p = particles[i];
+                p.tiltAngle += p.tiltAngleIncremental;
+                p.y += (Math.cos(p.d) + 3 + p.r / 2) / 2;
+                p.x += Math.sin(p.tiltAngle);
+                p.tilt = Math.sin(p.tiltAngle - i / 3) * 15;
+
+                ctx.beginPath();
+                ctx.lineWidth = p.r;
+                ctx.strokeStyle = p.color;
+                ctx.moveTo(p.x + p.tilt + p.r / 2, p.y);
+                ctx.lineTo(p.x + p.tilt, p.y + p.tilt + p.r / 2);
+                ctx.stroke();
+
+                // Clean-up or recycle particles when they fall off the screen
+                if (p.y > canvas.height) {
+                    if (allowRegen) {
+                        particles[i] = {
+                            x: Math.random() * canvas.width,
+                            y: -20,
+                            r: p.r,
+                            d: p.d,
+                            color: p.color,
+                            tilt: p.tilt,
+                            tiltAngleIncremental: p.tiltAngleIncremental,
+                            tiltAngle: p.tiltAngle
+                        };
+                    } else {
+                        // Splicing/removing particles so that they leave the screen blank and unblocked
+                        particles.splice(i, 1);
+                    }
+                }
+            }
+            requestAnimationFrame(animLoop);
+        }
+
+        window.onload = () => {
+            generateInterfaceCards();
+            // Initially load first sub-passages for all workspaces
+            [16, 18, 19, 20, 21].forEach(tabId => {
+                switchSubPassage(tabId, 1);
+            });
+            requestAnimationFrame(animLoop);
+        };
+    </script>
+</body>
+</html>
